@@ -1,0 +1,165 @@
+/** Themed writing formats shared by the document and its block previews. */
+.cu-writing-callout,
+.cu-writing-summary,
+.cu-writing-diagram,
+.cu-writing-gallery,
+.cu-writing-page-card,
+.cu-writing-columns > * {
+  border-radius: var(--ui-card-radius);
+  padding: var(--ui-md) var(--ui-lg);
+  overflow-wrap: anywhere;
+}
+
+.cu-writing-callout,
+.cu-writing-columns > * {
+  background: var(--ui-selection);
+}
+
+.cu-writing-callout {
+  border-color: var(--ui-border);
+}
+
+.cu-writing-callout > svg,
+.cu-writing-callout > [data-slot="alert-title"],
+.cu-writing-summary > header > svg {
+  color: var(--ui-selected);
+}
+
+.cu-writing-summary,
+.cu-writing-diagram,
+.cu-writing-gallery,
+.cu-writing-page-card {
+  border: var(--ui-line) solid var(--ui-border);
+  background: var(--ui-raised);
+}
+
+.cu-writing-summary {
+  color: var(--ui-muted);
+}
+
+.cu-writing-summary > header {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-sm);
+  color: var(--ui-text);
+  font-weight: var(--ui-bold);
+}
+
+.cu-writing-summary > header > svg,
+.cu-writing-diagram svg,
+.cu-writing-page-card svg {
+  flex: none;
+  width: var(--ui-icon);
+  height: var(--ui-icon);
+}
+
+.cu-writing-quote {
+  margin-inline: 0;
+  border-inline-start: calc(3 * var(--ui-line)) solid var(--ui-accent);
+  padding-inline-start: var(--ui-lg);
+}
+
+.cu-writing-quote > blockquote {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 1.12em;
+}
+
+.cu-writing-quote > figcaption {
+  color: var(--ui-muted);
+  font-size: var(--ui-body);
+}
+
+.cu-writing-toggle > button {
+  height: auto;
+  min-height: var(--ui-control);
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.cu-writing-toggle > button[aria-expanded="true"] > svg {
+  rotate: 90deg;
+}
+
+.cu-writing-toggle > div {
+  padding-inline-start: var(--ui-xl);
+}
+
+.cu-writing-diagram,
+.cu-writing-gallery,
+.cu-writing-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ui-sm);
+}
+
+.cu-writing-diagram {
+  list-style: none;
+}
+
+.cu-writing-diagram > li {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-sm);
+  min-width: 0;
+}
+
+.cu-writing-diagram li > span {
+  padding: var(--ui-xs) var(--ui-sm);
+  border: var(--ui-line) solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-editor);
+}
+
+.cu-writing-diagram svg,
+.cu-writing-page-card svg {
+  color: var(--ui-accent);
+}
+
+.cu-writing-gallery > * {
+  flex: 0 1 calc(5 * var(--ui-button-lg) + var(--ui-xxl) + var(--ui-sm));
+  min-width: 0;
+  margin: 0;
+}
+
+.cu-writing-page-card {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-md);
+  color: var(--ui-text);
+  text-decoration: none;
+  font-weight: var(--ui-bold);
+}
+
+.cu-writing-page-card:hover {
+  border-color: var(--ui-accent);
+}
+
+.cu-writing-page-card > svg:last-child {
+  margin-inline-start: auto;
+}
+
+.cu-writing-divider {
+  position: relative;
+}
+
+.cu-writing-divider::after {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: calc(50% - var(--ui-xs));
+  width: var(--ui-sm);
+  height: var(--ui-sm);
+  translate: 0 -50%;
+  rotate: 45deg;
+  border: var(--ui-line) solid var(--ui-accent);
+  background: var(--ui-editor);
+  content: "";
+}
+
+.cu-writing-columns > * {
+  flex: 1 1 calc(4 * var(--ui-button-lg) + var(--ui-xxl));
+  min-width: 0;
+}

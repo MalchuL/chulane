@@ -1,9 +1,11 @@
 /** Anchors host-owned actions to a trigger or shows them as a persistent panel. */
 import { cn } from "cn";
 import { DropdownMenu as Primitive } from "radix-ui";
+import { useRef } from "react";
 import { ScrollArea } from "../../components/ui/scroll-area.js";
 import * as UI from "../../components/ui/dropdown-menu.js";
 import { usePortalHost } from "../../foundation/theme-scope/hooks.js";
+import { markOverlayFocusRestoration } from "../../lib/overlay-focus.js";
 import { MenuItems } from "../menu-entries/menu-items.js";
 import { MenuPanel } from "./menu-panel.js";
 import type { ActionMenuProps } from "./types.js";
@@ -55,19 +57,23 @@ function ActionMenuPopup({
   ...rest
 }: Extract<ActionMenuProps, { trigger: unknown }>) {
   const portalHost = usePortalHost();
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const menuClassName =
     "cu-menu min-w-[min(var(--ui-menu-width),var(--radix-popper-available-width))]! max-w-(--radix-popper-available-width)";
   const scrollClassName = "cu-scroll-overlay";
 
   return (
     <UI.DropdownMenu open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
-      <UI.DropdownMenuTrigger asChild>{trigger}</UI.DropdownMenuTrigger>
+      <UI.DropdownMenuTrigger asChild ref={triggerRef}>
+        {trigger}
+      </UI.DropdownMenuTrigger>
       <Primitive.Portal container={portalHost}>
         <Primitive.Content
           align="start"
           data-slot="dropdown-menu-content"
           aria-label={label}
           className={cn(menuClassName, className)}
+          onCloseAutoFocus={() => markOverlayFocusRestoration(triggerRef.current)}
           {...rest}
         >
           <ScrollArea className={scrollClassName}>

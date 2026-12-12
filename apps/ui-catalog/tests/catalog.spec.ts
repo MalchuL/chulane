@@ -164,6 +164,7 @@ for (const theme of ["Light", "Dark"]) {
       "/components/button",
       "/examples/knowledge-workspace",
       "/examples/document-editor",
+      "/examples/knowledge-canvas",
       "/examples/agent-review",
     ]) {
       await page.goto(path);

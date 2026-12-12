@@ -1,5 +1,6 @@
 /** Coordinates the dialog's default focus behavior with Radix and host callbacks. */
 import { useRef } from "react";
+import { markOverlayFocusRestoration } from "../../lib/overlay-focus.js";
 import type { DialogProps } from "./types.js";
 
 /**
@@ -17,9 +18,11 @@ export function useDialogFocus(
   onCloseAutoFocus: DialogProps["onCloseAutoFocus"],
 ) {
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   return {
     titleRef,
+    triggerRef,
     /** Records the opener and moves focus unless the host overrides it. */
     onOpenAutoFocus(event: Event) {
       const activeElement = titleRef.current?.ownerDocument.activeElement;
@@ -31,12 +34,14 @@ export function useDialogFocus(
         target.focus();
       }
     },
-    /** Restores focus to the opener of a triggerless modal unless the host overrides it. */
+    /** Restores focus to the trigger or opener without opening its tooltip. */
     onCloseAutoFocus(event: Event) {
       onCloseAutoFocus?.(event);
-      if (!event.defaultPrevented && !hasTrigger && opener.current?.isConnected) {
+      const target = hasTrigger ? triggerRef.current : opener.current;
+      if (!event.defaultPrevented && target?.isConnected) {
         event.preventDefault();
-        opener.current.focus();
+        markOverlayFocusRestoration(target);
+        target.focus();
       }
     },
   };

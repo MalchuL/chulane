@@ -68,7 +68,7 @@ export function Dialog({
   ...rest
 }: DialogProps) {
   const host = usePortalHost();
-  const { titleRef, ...focus } = useDialogFocus(
+  const { titleRef, triggerRef, ...focus } = useDialogFocus(
     initialFocus,
     Boolean(trigger),
     onOpenAutoFocus,
@@ -80,7 +80,11 @@ export function Dialog({
 
   return (
     <UI.Dialog open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
-      {trigger && <UI.DialogTrigger asChild>{trigger}</UI.DialogTrigger>}
+      {trigger && (
+        <UI.DialogTrigger asChild ref={triggerRef}>
+          {trigger}
+        </UI.DialogTrigger>
+      )}
       <Primitive.Portal container={host}>
         <UI.DialogOverlay className={overlayClassName} />
         <Primitive.Content

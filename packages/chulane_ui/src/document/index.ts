@@ -19,3 +19,44 @@ export { SelectionToolbar } from "./selection-toolbar/index.js";
 export type { SelectionToolbarProps } from "./selection-toolbar/index.js";
 export { SlashMenu } from "./slash-menu/index.js";
 export type { SlashMenuOption, SlashMenuProps } from "./slash-menu/index.js";
+
+export {
+  CalloutBlock,
+  ColumnsBlock,
+  DiagramBlock,
+  DividerBlock,
+  GalleryBlock,
+  PageCardBlock,
+  QuoteBlock,
+  SummaryBlock,
+  ToggleBlock,
+} from "./writing-blocks/index.js";
+export type {
+  CalloutBlockProps,
+  ColumnsBlockProps,
+  DiagramBlockProps,
+  DividerBlockProps,
+  GalleryBlockProps,
+  PageCardBlockProps,
+  QuoteBlockProps,
+  SummaryBlockProps,
+  ToggleBlockProps,
+} from "./writing-blocks/index.js";
+export { KnowledgeCanvas } from "./knowledge-canvas/index.js";
+export type { KnowledgeCanvasProps } from "./knowledge-canvas/index.js";
+export { WritingToolbar } from "./writing-toolbar/index.js";
+export type { WritingToolbarProps, WritingMode, WritingTool } from "./writing-toolbar/index.js";
+export { DocumentOutline } from "./document-outline/index.js";
+export type { DocumentOutlineProps, DocumentHeading } from "./document-outline/index.js";
+export { DocumentMinimap } from "./document-minimap/index.js";
+export type { DocumentMinimapProps, DocumentMinimapRow } from "./document-minimap/index.js";
+export { LocalGraph } from "./local-graph/index.js";
+export type { LocalGraphProps, KnowledgePageLink } from "./local-graph/index.js";
+export { MarginNotes } from "./margin-notes/index.js";
+export type { MarginNotesProps, MarginNote, MarginNoteKind } from "./margin-notes/index.js";
+export { WritingGutter } from "./writing-gutter/index.js";
+export type { WritingGutterProps } from "./writing-gutter/index.js";
+export { PageCardPicker } from "./page-card-picker/index.js";
+export type { PageCardPickerProps } from "./page-card-picker/index.js";
+export { MarginNoteEditor } from "./margin-note-editor/index.js";
+export type { MarginNoteEditorProps, MarginNoteDraft } from "./margin-note-editor/index.js";

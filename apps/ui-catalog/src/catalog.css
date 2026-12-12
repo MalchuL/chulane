@@ -469,3 +469,8 @@ body {
 .catalog-page-placeholder > .cu-button {
   align-self: start;
 }
+
+.catalog-writing-viewport {
+  max-height: 65vh;
+  overflow: auto;
+}

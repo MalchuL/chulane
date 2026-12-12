@@ -1,5 +1,35 @@
 /** Component-specific theming and keyboard guidance for the reference pages. */
 export const notes: Record<string, [string, string]> = {
+  CalloutBlock: ["selection,selected", "A callout is read in document order."],
+  ColumnsBlock: ["selection,sm", "Read the columns in source order."],
+  DiagramBlock: ["raised,accent,border", "Assistive technology reads the steps as a list."],
+  DividerBlock: ["editor,border,accent", "A divider stays outside the tab order."],
+  GalleryBlock: ["raised,border,card-radius", "Follow image attribution links in reading order."],
+  PageCardBlock: ["raised,accent,border", "Focus the card and press Enter to follow its link."],
+  QuoteBlock: ["accent,muted,lg", "The quotation and attribution are read in order."],
+  SummaryBlock: ["accent,muted,raised", "Read the draft label before its content."],
+  ToggleBlock: ["control,focus,xl", "Enter or Space toggles the section."],
+  DocumentOutline: ["selection,selected,raised", "Enter or Space jumps to the focused heading."],
+  DocumentMinimap: [
+    "accent,border,raised",
+    "Focus the minimap and press an arrow key, Home or End to move the viewport.",
+  ],
+  KnowledgeCanvas: ["editor,sm,control", "The writing surface stays mounted when settings change."],
+  LocalGraph: ["selection,selected,border", "Tab between page links and press Enter to open one."],
+  MarginNotes: ["raised,muted,border", "Use Tab to reach the jump and edit actions."],
+  MarginNoteEditor: ["border,focus,sm", "Tab to the category, note field, and save control."],
+  PageCardPicker: [
+    "border,focus,sm",
+    "Use native select keys to choose a page and activate Insert page card.",
+  ],
+  WritingGutter: [
+    "icon,control,selection",
+    "Tab through actions to see their tooltips. Enter or Space activates an action.",
+  ],
+  WritingToolbar: [
+    "toolbar,selection,focus",
+    "Use the segmented control to change layouts. Open Panels to toggle tools.",
+  ],
   InlineCitation: [
     "raised,text,radius",
     "Focus or hover the link to preview the source. Enter follows the link.",

@@ -42,3 +42,9 @@ The CLI configuration is [components.json](components.json). Registry primitives
 - `pnpm --filter ui-catalog test:e2e` builds both packages, starts a local preview and exercises Chromium and axe. Install the browser with `pnpm --filter ui-catalog exec playwright install chromium --only-shell`.
 
 See the [implementation plan](../../docs/chulane-ui-plan.md).
+
+## Rivto writing components
+
+Run the [Knowledge canvas example](http://localhost:5273/examples/knowledge-canvas) for the writing layout, navigation, annotations and block views. The host supplies rendered content, stable identities and callbacks for document actions.
+
+**TODO — adapt the writing blocks to the Rivto editor.** Use Rivto’s Markdown presentation markers for callout, quote, summary, diagram and gallery previews, and render page links through the host’s page directory. Connect toggle, divider and columns to Rivto’s existing block and collapse APIs. Mount the gutter in the block slot and delegate insertion, note mutations and AI actions to the invoking editor occurrence. Keep native selection, undo and drag behavior in Rivto.

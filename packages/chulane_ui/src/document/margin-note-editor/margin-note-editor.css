@@ -1,0 +1,28 @@
+/** Compact note choices use an accent border to mark the current draft. */
+.cu-margin-note-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ui-xs);
+}
+
+.cu-margin-note-options > button {
+  min-height: var(--ui-button-xs);
+  border-color: var(--ui-control-border);
+  background-color: var(--ui-raised);
+}
+
+.cu-margin-note-options > button[aria-pressed="true"] {
+  --ui-action-hover: var(--ui-hover);
+  --ui-action-pressed: var(--ui-pressed);
+
+  border-color: var(--ui-accent);
+  background-color: var(--ui-raised);
+  color: var(--ui-text);
+}
+
+.cu-margin-note-options > button > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -1,0 +1,4 @@
+/** Accent treatment for the writing gutter's AI action. */
+.cu-writing-gutter-ai-icon {
+  color: var(--ui-accent);
+}

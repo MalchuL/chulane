@@ -13,6 +13,10 @@
 @import "./navigation/workspace-switcher/workspace-switcher.css";
 @import "./navigation/file-tree/file-tree.css";
 @import "./document/surface/surface.css";
+@import "./document/writing-blocks/writing-blocks.css";
+@import "./document/knowledge-canvas/knowledge-canvas.css";
+@import "./document/writing-gutter/writing-gutter.css";
+@import "./document/margin-note-editor/margin-note-editor.css";
 @import "./document/document-properties/document-properties.css";
 @import "./document/breadcrumbs/breadcrumbs.css";
 @import "./document/document-image/document-image.css";

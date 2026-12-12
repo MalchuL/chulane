@@ -74,3 +74,47 @@ test("Scoped tooltips share the delay window and allow explicit content hover", 
   await page.clock.runFor(1);
   await expect(favoriteTip).toBeAttached();
 });
+
+test("the sidebar menu and its submenu dismiss the trigger tooltip", async ({ page }) => {
+  await page.goto("/examples/knowledge-workspace");
+  const button = page.getByRole("button", { name: "Customize sidebar", exact: true });
+  const bubble = page
+    .locator('[data-slot="tooltip-content"]')
+    .filter({ hasText: /^Customize sidebar$/ });
+  await button.hover();
+  await expect(bubble).toBeVisible();
+
+  await button.click();
+  const entry = page.getByRole("menuitem", { name: "Visible sections", exact: true });
+  await expect(entry).toBeVisible();
+  await expect(bubble).toHaveCount(0);
+  await entry.press("ArrowRight");
+  await expect(
+    page.getByRole("menuitemcheckbox", { name: "Favorites", exact: true }),
+  ).toBeVisible();
+  await expect(bubble).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(button).toBeFocused();
+  await expect(bubble).toHaveCount(0);
+});
+
+test("the writing panels popover hides its tooltip and restores focus silently", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.goto("/examples/knowledge-canvas");
+  const button = page.getByRole("button", { name: "Panels", exact: true });
+  const bubble = page.locator('[data-slot="tooltip-content"]').filter({ hasText: /^Panels$/ });
+  await button.focus();
+  await expect(bubble).toBeVisible();
+  await button.press("Enter");
+  const panel = page.getByRole("dialog", { name: "Writing panels", exact: true });
+  await expect(panel).toBeVisible();
+  await expect(bubble).toHaveCount(0);
+  await button.hover();
+  await page.clock.runFor(400);
+  await expect(bubble).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(button).toBeFocused();
+  await expect(bubble).toHaveCount(0);
+});

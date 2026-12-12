@@ -30,7 +30,9 @@ export function ComponentPage({ item }: { item: (typeof registry)[number] }) {
   const Example = modules[path].default;
   const source = sources[path];
   let exampleSlug = "knowledge-workspace";
-  if (item.family === "Agent") {
+  if ("example" in item) {
+    exampleSlug = item.example;
+  } else if (item.family === "Agent") {
     exampleSlug = "agent-review";
   } else if (item.family === "Document") {
     exampleSlug = "document-editor";

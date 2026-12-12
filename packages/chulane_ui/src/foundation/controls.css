@@ -269,8 +269,8 @@
 .cu-tooltip-spaced[data-side="bottom"] {
   padding-block-start: var(--ui-sm);
 }
-.cu-surface a,
-.cu-dialog a {
+.cu-surface a:not(:where(.cu-button)),
+.cu-dialog a:not(:where(.cu-button)) {
   color: var(--ui-accent);
 }
 .cu-error {
