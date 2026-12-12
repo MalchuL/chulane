@@ -1,6 +1,6 @@
 /** Renders a page summary and host-owned actions in list and grid layouts. */
 import { cn } from "cn";
-import { FileText, MoreHorizontal } from "lucide-react";
+import { FileText, MoreHorizontal, Star } from "lucide-react";
 import { ActionMenu } from "../../commands/action-menu/action-menu.js";
 import { ContextMenu } from "../../commands/context-menu/context-menu.js";
 import { Item } from "../../components/ui/item.js";
@@ -42,7 +42,10 @@ export function PageRow({
       >
         <PageThumbnail thumbnail={page.thumbnail} />
         <span className={summaryClassName}>
-          <strong>{page.title}</strong>
+          <strong>
+            <span>{page.title}</span>
+            {page.favorite && <Star aria-label="Favorite" role="img" />}
+          </strong>
           {page.description && <span className={mutedClassName}>{page.description}</span>}
         </span>
       </Button>

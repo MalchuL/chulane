@@ -15,7 +15,9 @@
   align-items: center;
   flex-wrap: wrap;
   gap: var(--ui-xs);
-  padding: var(--ui-xs);
+  padding: var(--ui-sm);
+  border-bottom: var(--ui-line) solid var(--ui-border);
+  color: var(--ui-muted);
   background: var(--ui-toolbar);
 }
 .cu-shell-body {
@@ -50,7 +52,9 @@
 }
 .cu-split {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Stack scrollports when two readable columns no longer fit beside the docked panels. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--ui-pane-min)), 1fr));
+  grid-auto-rows: minmax(0, 1fr);
   height: 100%;
   gap: var(--ui-line);
   background: var(--ui-border);

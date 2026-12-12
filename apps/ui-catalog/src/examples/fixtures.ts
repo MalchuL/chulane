@@ -9,6 +9,10 @@ import {
   Tags,
   Network,
   Library,
+  Map,
+  Leaf,
+  ListChecks,
+  CloudSun,
 } from "lucide-react";
 import type { SidebarSection, PageSummary, WorkspaceOption } from "@chulane/ui";
 export const workspaceOptions: WorkspaceOption[] = [
@@ -24,6 +28,7 @@ export const pages: PageSummary[] = [
     collection: "Pages",
     tags: ["Fieldwork"],
     favorite: true,
+    thumbnail: { src: "/north-ridge.webp" },
   },
   {
     id: "atlas",
@@ -33,6 +38,7 @@ export const pages: PageSummary[] = [
     collection: "Projects",
     tags: ["Research"],
     favorite: true,
+    thumbnail: { icon: Map },
   },
   {
     id: "journal",
@@ -40,6 +46,39 @@ export const pages: PageSummary[] = [
     description: "Mist gathered along the ridgeline.",
     date: "2026-11-22",
     collection: "Journal",
+    thumbnail: { icon: Calendar },
+  },
+  {
+    id: "transect",
+    title: "North ridge elevation",
+    description: "Eight kilometres from the trailhead to the valley.",
+    date: "2026-11-21",
+    collection: "Pages",
+    thumbnail: { src: "/field-study.svg" },
+  },
+  {
+    id: "plants",
+    title: "Alpine flora",
+    description: "Plants growing above the tree line.",
+    date: "2026-11-18",
+    collection: "Pages",
+    thumbnail: { icon: Leaf },
+  },
+  {
+    id: "weather",
+    title: "Weather log",
+    description: "Wind and temperature readings at the saddle.",
+    date: "2026-11-17",
+    collection: "Journal",
+    thumbnail: { icon: CloudSun },
+  },
+  {
+    id: "packing",
+    title: "Survey checklist",
+    description: "Cameras, sample labels and spare batteries.",
+    date: "2026-11-15",
+    collection: "Pages",
+    thumbnail: { icon: ListChecks },
   },
   {
     id: "archive",

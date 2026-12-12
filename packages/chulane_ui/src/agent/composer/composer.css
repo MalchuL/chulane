@@ -3,7 +3,7 @@
   min-inline-size: 0;
 }
 .cu-composer[data-slot="input-group"] {
-  gap: var(--ui-xs);
+  gap: var(--ui-sm);
   padding: var(--ui-sm);
   background: var(--ui-raised);
   border: var(--ui-line) solid var(--ui-control-border);
@@ -35,6 +35,7 @@
   flex-wrap: nowrap;
   gap: var(--ui-xs);
   border-color: var(--ui-border);
+  background-color: var(--ui-sidebar);
 }
 .cu-composer [data-slot="attachment-title"] {
   display: -webkit-box;
@@ -70,6 +71,7 @@
 }
 .cu-composer [data-slot="attachment-media"] {
   inline-size: var(--ui-icon);
+  color: var(--ui-accent);
 }
 .cu-composer [data-slot="attachment-media"] svg {
   width: var(--ui-icon);
@@ -82,9 +84,12 @@
 .cu-composer textarea {
   inline-size: 100%;
   min-block-size: 2lh;
-  padding: 0;
+  padding-inline: var(--ui-xs);
   border: 0;
   font-size: var(--ui-body);
+}
+.cu-composer button[type="submit"] {
+  border-radius: var(--ui-round);
 }
 .cu-composer textarea:focus-visible {
   outline: none;

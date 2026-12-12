@@ -7,6 +7,7 @@ import {
   Grid2X2,
   List,
   Plus,
+  Search,
   Star,
 } from "lucide-react";
 import { ActionMenu } from "../../commands/action-menu/action-menu.js";
@@ -29,17 +30,16 @@ export function PageBrowserToolbar({
   browser: ReturnType<typeof usePageBrowser>;
 }) {
   const toolbarClassName = "cu-page-browser-toolbar";
+  const searchClassName = "cu-page-search";
   return (
     <header className={toolbarClassName}>
       <h2>
         {title} <small>{browser.visiblePages.length}</small>
       </h2>
-      <SearchField
-        label="Search pages"
-        placeholder="Search"
-        value={browser.query}
-        onValueChange={browser.setQuery}
-      />
+      <div className={searchClassName}>
+        <Search aria-hidden />
+        <SearchField label="Search pages" value={browser.query} onValueChange={browser.setQuery} />
+      </div>
       <PageBrowserActions browser={browser} onCreate={onCreate} />
     </header>
   );
@@ -61,7 +61,7 @@ function PageBrowserActions({
       <ActionMenu
         label="Filter"
         trigger={
-          <IconButton label="Filter pages">
+          <IconButton label="Filter pages" aria-pressed={browser.favorites}>
             <Filter />
           </IconButton>
         }
@@ -84,7 +84,7 @@ function PageBrowserActions({
         {browser.grid ? <List /> : <Grid2X2 />}
       </IconButton>
       {onCreate && (
-        <IconButton label="Create page" onClick={onCreate}>
+        <IconButton label="Create page" variant="default" onClick={onCreate}>
           <Plus />
         </IconButton>
       )}

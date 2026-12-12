@@ -15,6 +15,9 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+.cu-workspace-selector > svg:first-child {
+  color: var(--ui-accent);
+}
 .cu-sidebar [data-slot="sidebar-header"]:has(.cu-workspace-selector) {
   padding-inline: 0;
 }

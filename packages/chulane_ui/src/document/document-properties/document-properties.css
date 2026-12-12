@@ -2,8 +2,10 @@
 .cu-properties {
   display: grid;
   grid-template-columns: fit-content(40%) minmax(0, 1fr);
-  gap: var(--ui-xs) var(--ui-md);
-  margin-block: var(--ui-lg);
+  gap: var(--ui-xs) var(--ui-xl);
+  margin-block: var(--ui-lg) var(--ui-xl);
+  padding-block-end: var(--ui-lg);
+  border-block-end: var(--ui-line) solid var(--ui-border);
   font-size: var(--ui-body);
   overflow-wrap: anywhere;
 }
@@ -11,12 +13,14 @@
   display: grid;
   grid-template-columns: subgrid;
   grid-column: 1 / -1;
+  align-items: baseline;
 }
 .cu-properties dt {
   color: var(--ui-muted);
 }
-.cu-properties > div {
-  align-items: baseline;
+.cu-properties .cu-badge {
+  background-color: var(--ui-selection);
+  color: var(--ui-selected);
 }
 .cu-properties dd > .cu-button:has(> [data-slot="badge"]) {
   padding-inline: 0;

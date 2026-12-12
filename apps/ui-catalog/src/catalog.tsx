@@ -5,7 +5,8 @@ import {
   ArrowUpRight,
   BookOpen,
   ChevronDown,
-  Layers,
+  ChevronRight,
+  BookOpenText,
   LayoutGrid,
   Monitor,
   Moon,
@@ -39,7 +40,7 @@ function ColorThemeMenu() {
       trigger={
         <IconButton label={label} size="sm">
           <current.icon data-icon="inline-start" aria-hidden />
-          {current.label}
+          <span>{current.label}</span>
           <ChevronDown data-icon="inline-end" aria-hidden />
         </IconButton>
       }
@@ -68,7 +69,10 @@ export function Catalog() {
   const layoutClassName = "catalog-layout";
   const navClassName = "catalog-nav";
   const mainClassName = "catalog-main";
-  const crumbClassName = "catalog-crumb";
+  const titleClassName = "catalog-example-title";
+  const workspaceClassName = "catalog-workspace-demo";
+  const agentClassName = "catalog-agent-preview";
+  const compositionClassName = "catalog-composition";
   const leadClassName = "catalog-lead";
   const cardsClassName = "catalog-cards";
   const probe = useRef<HTMLSpanElement>(null);
@@ -88,34 +92,22 @@ export function Catalog() {
   const path = location.pathname.replace(/\/$/, "");
   const [, section = "components", slug] = path.split("/");
   const item = registry.find((i) => i.slug === slug);
-  const example = examples.find((e) => e.slug === slug);
+  const example = section === "examples" && examples.find((e) => e.slug === slug);
   const [query, setQuery] = useState("");
   const [nav, setNav] = useState(false);
   const navigation = <Directory query={query} setQuery={setQuery} activeSlug={item?.slug} />;
   let content;
   if (section === "examples") {
-    if (example?.slug === "knowledge-workspace") {
+    if (example) {
+      let frame = compositionClassName;
+      if (example.slug === "knowledge-workspace") {
+        frame = workspaceClassName;
+      } else if (example.slug === "agent-review") {
+        frame = agentClassName;
+      }
       content = (
-        <article className="catalog-workspace-demo">
-          <h1>{example.title}</h1>
+        <article className={frame} aria-label={example.description}>
           <example.view />
-        </article>
-      );
-    } else if (example) {
-      content = (
-        <article>
-          <div className={crumbClassName}>
-            <a href="/examples">Examples</a> / {example.title}
-          </div>
-          <h1>{example.title}</h1>
-          <p className={leadClassName}>{example.description}</p>
-          <div
-            className={
-              example.slug === "agent-review" ? "catalog-agent-preview" : "catalog-composition"
-            }
-          >
-            <example.view />
-          </div>
         </article>
       );
     } else {
@@ -128,10 +120,11 @@ export function Catalog() {
           <div className={cardsClassName}>
             {examples.map((e) => (
               <a key={e.slug} href={"/examples/" + e.slug}>
-                <e.icon />
-                <h2>{e.title}</h2>
+                <ArrowUpRight aria-hidden />
+                <h2>
+                  <e.icon aria-hidden /> {e.title}
+                </h2>
                 <p>{e.description}</p>
-                <ArrowUpRight />
               </a>
             ))}
           </div>
@@ -161,8 +154,13 @@ export function Catalog() {
         Skip to content
       </a>
       <header className={headerClassName}>
-        <a className={brandClassName} href="/components">
-          <Layers /> Chulane <span>UI</span>
+        <a className={brandClassName} href="/components" aria-label="Chulane UI">
+          <BookOpenText aria-hidden />
+          {(!example || !narrow) && (
+            <>
+              Chulane <span>UI</span>
+            </>
+          )}
         </a>
         <div className={headerNavClassName}>
           <a aria-current={section !== "examples" ? "page" : undefined} href="/components">
@@ -174,6 +172,12 @@ export function Catalog() {
             Examples
           </a>
         </div>
+        {example && (
+          <h1 className={titleClassName}>
+            <ChevronRight aria-hidden />
+            {example.title}
+          </h1>
+        )}
         <span className={spacerClassName} />
         <ColorThemeMenu />
         <span className={mobileClassName}>
@@ -191,8 +195,8 @@ export function Catalog() {
           </Dialog>
         </span>
       </header>
-      <div className={layoutClassName} data-example={section === "examples" && !!example}>
-        {!(section === "examples" && example) && (
+      <div className={layoutClassName} data-example={!!example}>
+        {!example && (
           <ScrollArea className={navClassName}>
             <aside>{navigation}</aside>
           </ScrollArea>

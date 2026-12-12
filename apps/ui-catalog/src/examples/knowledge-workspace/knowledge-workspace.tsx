@@ -1,7 +1,8 @@
 /** Working composition of navigation, page library and a local agent. */
 import { DemoPanels } from "./demo-panels";
 import type { DemoWorkspaceLayout } from "./demo-panels";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import {
   Search,
   Menu,
@@ -40,6 +41,7 @@ import {
   Network,
   Layout,
   Ellipsis,
+  ArrowUpRight,
 } from "lucide-react";
 import {
   WorkspaceShell,
@@ -58,24 +60,15 @@ import {
   Dialog,
   SearchField,
   Button,
-  type Command,
-  type SidebarPreferences,
-  type PageSummary,
-  type MenuEntry,
+  DocumentSurface,
+  DocumentProperties,
+  DocumentImage,
 } from "@chulane/ui";
+import type { Command, SidebarPreferences, PageSummary, MenuEntry } from "@chulane/ui";
 import { useStoredPreference } from "./hooks";
-import { pages as samplePages, sections, reference, workspaceOptions } from "../fixtures";
+import { pages as initialPages, sections, reference, workspaceOptions } from "../fixtures";
 import { DocumentEditor } from "../document-editor/document-editor";
 import { AgentReview } from "../agent-review/agent-review";
-const initialPages = samplePages.map((page) => {
-  if (page.id === "field-notes") {
-    return { ...page, thumbnail: { src: "/field-study.svg" } };
-  }
-  if (page.id === "atlas") {
-    return { ...page, thumbnail: { emoji: "🧭" } };
-  }
-  return page;
-});
 const destinationIcons = [Files, NotebookPen, Tags, Trash2, Folders, House];
 const destinations = ["All pages", "Journal", "Tags", "Trash", "Projects", "Overview"];
 const initialLayout: DemoWorkspaceLayout = {
@@ -101,6 +94,11 @@ function layoutPrefs(v: unknown): v is DemoWorkspaceLayout {
     ["navWidth", "agentWidth"].every((k) => v[k] === undefined || Number.isFinite(v[k]))
   );
 }
+/**
+ * Host the sample workspace, its local document collection and panel preferences.
+ * @param props Optional menu renderer for the standalone menu examples.
+ * @returns The interactive shell and its command dialogs.
+ */
 export function KnowledgeWorkspace({
   renderMenus,
 }: {
@@ -108,11 +106,13 @@ export function KnowledgeWorkspace({
     groups: { id: string; label: string; icon: typeof Plus; items: MenuEntry[] }[],
   ) => ReactNode;
 } = {}) {
-  const [accent, setAccent] = useState("Purple");
+  const [accent, setAccent] = useState("Pine");
   const [font, setFont] = useState("Geist");
   const [scale, setScale] = useState("Standard");
   const [setting, setSetting] = useState("");
-  const panelStackClassName = "cu-panel cu-stack catalog-page-placeholder";
+  const panelStackClassName = "cu-panel cu-stack";
+  const pageToolbarClassName = "cu-toolbar";
+  const commandClassName = "catalog-command";
 
   const [prefs, savePrefs] = useStoredPreference(
     "catalog.sidebar",
@@ -365,7 +365,7 @@ export function KnowledgeWorkspace({
     {
       label: "Accent color",
       icon: Palette,
-      options: ["Purple", "Neutral"],
+      options: ["Pine", "Purple", "Neutral"],
       value: accent,
       change: setAccent,
     },
@@ -459,14 +459,32 @@ export function KnowledgeWorkspace({
       if (page) {
         mainContent = (
           <div className={panelStackClassName}>
-            <h2>{page.title}</h2>
-            <p>{page.description}</p>
-            <ActionMenu
-              label="Page options"
-              trigger={<Button variant="outline">Page options</Button>}
-              items={actions(page)}
-            />
-            <a href="/examples/document-editor">Open editor example</a>
+            <DocumentSurface
+              heading={page.title}
+              properties={
+                <DocumentProperties
+                  properties={[
+                    { label: "Collection", value: page.collection },
+                    { label: "Last edited", value: <time>{page.date}</time> },
+                  ]}
+                />
+              }
+            >
+              {page.thumbnail?.src && <DocumentImage src={page.thumbnail.src} alt="" />}
+              <p>{page.description}</p>
+              <div className={pageToolbarClassName}>
+                <Button asChild>
+                  <a href="/examples/document-editor">
+                    Open editor example <ArrowUpRight aria-hidden />
+                  </a>
+                </Button>
+                <ActionMenu
+                  label="Page options"
+                  trigger={<Button variant="outline">Page options</Button>}
+                  items={actions(page)}
+                />
+              </div>
+            </DocumentSurface>
           </div>
         );
       } else {
@@ -494,8 +512,21 @@ export function KnowledgeWorkspace({
   return (
     <ThemeScope
       tokens={{
+        ...(accent === "Purple" && {
+          "--ui-accent": "light-dark(#7040c5, #b69af8)",
+          "--ui-accent-hover": "light-dark(#6032b0, #c6b0ff)",
+          "--ui-selection": "light-dark(#e9dfff, #40305d)",
+          "--ui-selection-hover": "light-dark(#dfd1fc, #4d3a70)",
+          "--ui-selected": "light-dark(#5425a5, #e0d1ff)",
+          "--ui-focus": "var(--ui-accent)",
+        }),
         ...(accent === "Neutral" && {
           "--ui-accent": "var(--ui-text)",
+          "--ui-accent-hover": "var(--ui-text)",
+          "--ui-selection": "var(--ui-hover)",
+          "--ui-selection-hover": "var(--ui-pressed)",
+          "--ui-selected": "var(--ui-text)",
+          "--ui-focus": "var(--ui-text)",
           "--ui-on-accent": "var(--ui-editor)",
         }),
         ...(font === "Monospace" && { "--ui-font": "var(--ui-mono)" }),
@@ -620,8 +651,15 @@ export function KnowledgeWorkspace({
               onOpenChange={setPalette}
               commands={commands}
               trigger={
-                <IconButton label="Search commands" aria-keyshortcuts="Control+K Meta+K">
-                  <Search />
+                <IconButton
+                  className={commandClassName}
+                  label="Search commands"
+                  aria-keyshortcuts="Control+K Meta+K"
+                  size="sm"
+                >
+                  <Search aria-hidden />
+                  <span>Search commands</span>
+                  <kbd>Ctrl K</kbd>
                 </IconButton>
               }
             />

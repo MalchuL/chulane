@@ -12,6 +12,7 @@ import {
   MoreHorizontal,
   SplitSquareHorizontal,
   Maximize,
+  FileText,
 } from "lucide-react";
 import {
   DocumentSurface,
@@ -29,11 +30,16 @@ import {
 } from "@chulane/ui";
 const initialText =
   "The northern trail follows a quiet ridge above the valley. We kept a record of the changing light and the plants along the path.";
+/**
+ * Keep the sample documents and their revisions local to this editor instance.
+ * @returns Document tabs, commands and the active writing surface.
+ */
 export function DocumentEditor() {
   const panelStackClassName = "cu-panel cu-stack";
   const toolbarClassName = "cu-toolbar";
   const spacerClassName = "cu-spacer";
   const metaClassName = "cu-meta";
+  const coverClassName = "catalog-ridge";
   const [tabs, setTabs] = useState([
     { id: "notes", title: "Field notes" },
     { id: "atlas", title: "Research atlas" },
@@ -87,7 +93,7 @@ export function DocumentEditor() {
   return (
     <div className={panelStackClassName}>
       <DocumentTabs
-        tabs={tabs}
+        tabs={tabs.map((tab) => ({ ...tab, icon: FileText }))}
         value={active}
         onValueChange={setActive}
         onClose={close}
@@ -188,6 +194,7 @@ export function DocumentEditor() {
             />
           </div>
           <DocumentSurface
+            className={active === "notes" ? coverClassName : undefined}
             heading={title}
             fullWidth={wide}
             properties={
@@ -206,11 +213,7 @@ export function DocumentEditor() {
                             </Button>
                           }
                         >
-                          <SearchField
-                            label="Tag name"
-                            value={tags}
-                            onValueChange={setTags}
-                          />
+                          <SearchField label="Tag name" value={tags} onValueChange={setTags} />
                         </Dialog>
                       ),
                     },

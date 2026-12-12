@@ -108,10 +108,10 @@ test("the section rail shows outlined dots and fills the selected dot", async ({
   await expect(observations.locator(".cu-knowledge-marker")).toHaveCSS("background-color", idle);
 });
 
-test("the Ask AI gutter icon uses Rivto's accent in both themes", async ({ page }) => {
+test("the Ask AI gutter icon uses the workspace accent in both themes", async ({ page }) => {
   for (const [colorScheme, accent] of [
-    ["light", "rgb(112, 64, 197)"],
-    ["dark", "rgb(182, 154, 248)"],
+    ["light", "rgb(23, 104, 79)"],
+    ["dark", "rgb(140, 219, 184)"],
   ] as const) {
     await page.emulateMedia({ colorScheme });
     await page.goto("/examples/knowledge-canvas");
@@ -126,7 +126,7 @@ test("the Ask AI gutter icon uses Rivto's accent in both themes", async ({ page 
 test("the Ask AI dialog shows a readable action link in both themes", async ({ page }) => {
   for (const [colorScheme, foreground] of [
     ["light", "rgb(255, 255, 255)"],
-    ["dark", "rgb(33, 22, 56)"],
+    ["dark", "rgb(16, 43, 33)"],
   ] as const) {
     await page.emulateMedia({ colorScheme });
     await page.goto("/examples/knowledge-canvas");
@@ -180,7 +180,7 @@ test("the margin-note selector uses compact outlined choices", async ({ page }) 
   const selected = dialog.getByRole("button", { pressed: true });
   await expect(selected).toHaveCSS("min-height", "24px");
   await expect(selected).toHaveCSS("background-color", "rgb(255, 255, 255)");
-  await expect(selected).toHaveCSS("border-top-color", "rgb(112, 64, 197)");
+  await expect(selected).toHaveCSS("border-top-color", "rgb(23, 104, 79)");
   const newNote = dialog.getByRole("button", { name: "New note", exact: true });
   const selectionBounds = (await selected.boundingBox())!;
   const newNoteBounds = (await newNote.boundingBox())!;

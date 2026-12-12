@@ -10,11 +10,8 @@ import {
   MessageQueue,
   ChangeReview,
   Checkbox,
-  type ContextItem,
-  type AgentDraft,
-  type QueuedMessage,
-  type ProposedChange,
 } from "@chulane/ui";
+import type { ContextItem, AgentDraft, QueuedMessage, ProposedChange } from "@chulane/ui";
 import {
   Settings2,
   ListChecks,
@@ -52,6 +49,12 @@ type Post = {
   text: string;
   status?: "streaming" | "cancelled" | "complete" | "failed";
 };
+/**
+ * Keep the draft, queued requests, simulated responses and pending approvals in this thread.
+ * The host clears outstanding timers on unmount.
+ * @param props Conversation state and host callbacks for the panel controls.
+ * @returns The transcript and its composer.
+ */
 function Thread({
   name,
   running,
@@ -272,11 +275,15 @@ function Thread({
         />
       }
     >
+      {name === "Trail review" && (
+        <AgentMessage messageId="trail-request" author="You" side="user" hideAuthor>
+          Can you tighten up my field notes and make the route easier to follow?
+        </AgentMessage>
+      )}
       {name === "Trail review" ? (
         <AgentMessage
           messageId="trail-overview"
           author="Workspace agent"
-          hideAuthor
           actions={[
             {
               id: "copy",
@@ -321,7 +328,8 @@ function Thread({
           ]}
         >
           <p>
-            I found three improvements for <InlineCitation source={reference} />.
+            I’ve suggested three edits to <InlineCitation source={reference} />. They clarify who
+            took the notes, which way the trail runs and when the team visited.
           </p>
           {review && (
             <ChangeReview
@@ -355,6 +363,11 @@ function Thread({
     </AgentPanel>
   );
 }
+/**
+ * Keep each conversation mounted while the user switches between tabs.
+ * @param props Optional close command for the docked workspace panel.
+ * @returns The conversation tabs and their review panels.
+ */
 export function AgentReview({ onClose }: { onClose?: () => void }) {
   const conversationsClassName = "catalog-conversations";
   const threadClassName = "catalog-thread";

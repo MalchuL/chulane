@@ -88,6 +88,45 @@ test("Page browser search shrinks before toolbar actions wrap", async ({ page })
   expect(date.y).toBeGreaterThanOrEqual(open.y + open.height);
 });
 
+test("The writing column keeps enough room for text and block actions", async ({ page }) => {
+  await page.goto("/examples/document-editor");
+  const body = page.getByRole("textbox", { name: "Document body" });
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: 844 });
+    await body.focus();
+    const column = (await body.boundingBox())!;
+    expect(column.width).toBeGreaterThanOrEqual(Math.min(560, width * 0.85));
+    for (const name of ["Insert block", "Block actions", "More block actions"]) {
+      const action = page.getByRole("button", { name, exact: true }).first();
+      await expect(action).toBeInViewport({ ratio: 1 });
+      const box = (await action.boundingBox())!;
+      expect(
+        box.y + box.height <= column.y ||
+          box.x + box.width <= column.x ||
+          box.x >= column.x + column.width,
+      ).toBe(true);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+});
+
+test("On mobile selection formatting takes the place of the active block controls", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/examples/document-editor");
+  const body = page.getByRole("textbox", { name: "Document body" });
+  const block = page.locator(".cu-block").filter({ has: body });
+  const insert = block.getByRole("button", { name: "Insert block" });
+  await expect(insert).toBeVisible();
+  await body.press("ControlOrMeta+a");
+  await expect(block.locator(".cu-selection-toolbar")).toBeInViewport({ ratio: 1 });
+  await expect(insert).toBeHidden();
+  await expect(block.getByRole("button", { name: "More block actions" })).toBeHidden();
+  await body.press("ArrowRight");
+  await expect(insert).toBeVisible();
+});
+
 test("Document blocks align with the title and reserve tab close space", async ({ page }) => {
   await page.goto("/examples/document-editor");
   const article = page.locator(".cu-document");

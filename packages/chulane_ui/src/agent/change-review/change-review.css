@@ -2,14 +2,18 @@
 .cu-review {
   background: var(--ui-editor);
   border: var(--ui-line) solid var(--ui-border);
-  border-radius: var(--ui-card-radius);
+  border-radius: var(--ui-panel-radius);
 }
 .cu-review-disclosure {
   width: 100%;
-  background: transparent;
+  min-block-size: var(--ui-control-lg);
+  border-radius: var(--ui-panel-radius);
+  font-weight: var(--ui-bold);
 }
 .cu-review-disclosure > small {
   margin-inline-start: auto;
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
 }
 .cu-change {
   display: grid;
@@ -37,7 +41,7 @@
   grid-row: 1;
   align-items: start;
   gap: var(--ui-sm);
-  padding-block: var(--ui-sm);
+  padding-block: var(--ui-md);
 }
 .cu-change > .cu-change-row > :is(.cu-button, .cu-group) {
   align-self: center;
@@ -54,6 +58,8 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   line-height: 1.25;
+  margin-block-start: var(--ui-xs);
+  font-weight: 450;
 }
 .cu-change-label > strong {
   display: -webkit-box;
@@ -75,6 +81,9 @@
   color: var(--ui-success);
 }
 .cu-change .cu-change-primary {
+  --ui-action-hover: var(--ui-selection-hover);
+
+  background-color: var(--ui-selection);
   color: var(--ui-accent);
 }
 .cu-change > .cu-diff[data-compact] {

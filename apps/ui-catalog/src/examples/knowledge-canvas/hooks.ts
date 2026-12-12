@@ -39,6 +39,7 @@ function useDemoGeometry(
      */
     const measure = () => {
       const origin = scroller.getBoundingClientRect().top - scroller.scrollTop;
+      const contentWidth = Math.max(1, blocks.getBoundingClientRect().width);
       const rows: DocumentMinimapRow[] = Array.from(blocks.children, (element, index) => {
         const row = element.getBoundingClientRect();
         let kind: DocumentMinimapRow["kind"] = "text";
@@ -50,8 +51,8 @@ function useDemoGeometry(
         return {
           id: element.id || String(index),
           top: row.top - origin,
-          height: Math.min(row.height, 9),
-          width: kind === "heading" ? 0.48 : 1,
+          height: kind === "image" ? row.height : Math.min(row.height, 9),
+          width: kind === "heading" ? 0.48 : Math.min(1, row.width / contentWidth),
           kind,
         };
       });

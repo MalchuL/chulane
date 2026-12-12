@@ -41,11 +41,27 @@ export function WritingDocument({
   onAskAi,
   linkedPages,
 }: WritingDocumentProps) {
-  const stackClassName = "cu-stack";
+  const fieldworkClassName = "catalog-fieldwork";
   const [expanded, setExpanded] = useState(false);
   return (
-    <DocumentSurface heading="North ridge fieldwork" fullWidth>
-      <div ref={contentRef} className={stackClassName}>
+    <DocumentSurface heading="North ridge fieldwork">
+      <div ref={contentRef} className={fieldworkClassName}>
+        <p>
+          We reached the saddle just as the sun cleared the eastern peaks. The valley was still full
+          of mist, but the first patches of frost had already melted on the south slope.
+        </p>
+        <GalleryBlock>
+          <DocumentImage
+            src="/north-ridge.webp"
+            alt="Sunrise over the forested valley below the north ridge"
+            caption="Looking east from the saddle"
+          />
+          <DocumentImage
+            src="/field-study.svg"
+            alt="Elevation profile of the north ridge"
+            caption="Elevation along the trail"
+          />
+        </GalleryBlock>
         <h2 id="observations">Observations</h2>
         {gutter && (
           <WritingGutter
@@ -55,25 +71,13 @@ export function WritingDocument({
             onAskAi={onAskAi}
           />
         )}
-        <CalloutBlock title="Interesting idea">
+        <CalloutBlock title="On the next survey">
           Record the light and the prevailing wind at the same point on each visit.
         </CalloutBlock>
         {linkedPages.map((page) => (
           <PageCardBlock key={page.href} {...page} />
         ))}
         <QuoteBlock attribution="Field notebook">At dusk the ridge fell silent.</QuoteBlock>
-        <GalleryBlock>
-          <DocumentImage
-            src="/field-study.svg"
-            alt="Elevation profile of the north ridge"
-            caption="Elevation study"
-          />
-          <DocumentImage
-            src="/field-study.svg"
-            alt="Ridge transect used to plan sampling"
-            caption="Sampling reference"
-          />
-        </GalleryBlock>
         <DividerBlock />
         <h2 id="connections">Connections</h2>
         <DiagramBlock steps={["Field observation", "Site comparison", "Working hypothesis"]} />

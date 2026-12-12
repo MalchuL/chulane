@@ -13,7 +13,7 @@
   gap: var(--ui-sm);
   align-items: center;
   justify-content: space-between;
-  padding: var(--ui-sm);
+  padding: var(--ui-sm) var(--ui-lg);
   border-bottom: var(--ui-line) solid var(--ui-border);
   background: var(--ui-editor);
 }
@@ -35,8 +35,8 @@
   position: sticky;
   top: calc(var(--ui-control) + 3 * var(--ui-sm));
   display: grid;
-  gap: var(--ui-sm);
-  margin-block: var(--ui-md);
+  gap: var(--ui-md);
+  margin-block: var(--ui-xxl);
 }
 
 .cu-knowledge-navigation {
@@ -45,31 +45,36 @@
   display: flex;
   align-items: flex-start;
   justify-self: end;
-  margin-inline-start: var(--ui-sm);
+  margin-inline-start: var(--ui-lg);
 }
 
 .cu-knowledge-context {
   grid-column: 3;
   width: clamp(calc(5 * var(--ui-xxl)), 23cqi, calc(10 * var(--ui-xl)));
   max-height: min(75vh, calc(21 * var(--ui-xxl)));
-  margin-inline-end: var(--ui-sm);
+  margin-inline-end: var(--ui-lg);
   overflow: auto;
 }
 
 .cu-knowledge-panel {
   min-width: 0;
-  padding: var(--ui-sm);
-  border: var(--ui-line) solid var(--ui-border);
-  border-radius: var(--ui-card-radius);
-  background: var(--ui-raised);
+  padding: var(--ui-sm) var(--ui-md);
   overflow-wrap: anywhere;
   font-size: var(--ui-body);
 }
 
 .cu-knowledge-panel h2 {
-  margin: 0 0 var(--ui-xs);
-  font-size: var(--ui-body);
-  font-weight: var(--ui-bold);
+  margin: 0 0 var(--ui-sm);
+  font-size: var(--ui-small);
+  color: var(--ui-muted);
+  font-weight: var(--ui-weight);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cu-knowledge-panel + .cu-knowledge-panel {
+  border-top: var(--ui-line) solid var(--ui-border);
+  padding-block-start: var(--ui-xl);
 }
 
 .cu-knowledge-panel p {
@@ -91,11 +96,13 @@
   white-space: normal;
   text-align: start;
   overflow-wrap: anywhere;
+  font-weight: 450;
 }
 
 .cu-knowledge-outline button[aria-current] {
   background: var(--ui-selection);
   color: var(--ui-selected);
+  font-weight: var(--ui-weight);
 }
 
 .cu-knowledge-rail {
@@ -134,7 +141,7 @@
   overflow: hidden;
   border: var(--ui-line) solid var(--ui-border);
   border-radius: var(--ui-card-radius);
-  background: var(--ui-raised);
+  background: var(--ui-sidebar);
 }
 
 .cu-knowledge-minimap:focus-within {
@@ -172,7 +179,8 @@
 }
 
 .cu-minimap-row[data-kind="image"] {
-  background: var(--ui-success);
+  border: var(--ui-line) solid var(--ui-accent);
+  background: var(--ui-selection-hover);
 }
 
 .cu-minimap-viewport {
@@ -184,21 +192,21 @@
 
 .cu-knowledge-graph {
   display: grid;
-  gap: var(--ui-sm);
 }
 
 .cu-knowledge-graph strong,
 .cu-knowledge-graph a {
   display: block;
   padding: var(--ui-xs) var(--ui-sm);
-  border: var(--ui-line) solid var(--ui-border);
   border-radius: var(--ui-radius);
   text-decoration: none;
 }
 
 .cu-knowledge-graph strong {
-  background: var(--ui-selection);
-  color: var(--ui-selected);
+  font-weight: var(--ui-weight);
+}
+.cu-knowledge-graph a:hover {
+  background: var(--ui-hover);
 }
 
 .cu-knowledge-graph ul {
@@ -225,8 +233,9 @@
 
 .cu-knowledge-notes article {
   margin-top: var(--ui-sm);
-  padding-block-start: var(--ui-xs);
-  border-top: var(--ui-line) solid var(--ui-border);
+  padding: var(--ui-sm);
+  border-radius: var(--ui-card-radius);
+  background: var(--ui-sidebar);
 }
 
 .cu-knowledge-notes header {
@@ -234,6 +243,8 @@
   align-items: center;
   justify-content: space-between;
   color: var(--ui-muted);
+  padding-inline-start: var(--ui-md);
+  font-size: var(--ui-small);
 }
 
 @container cu-writing (max-width: 56rem) {

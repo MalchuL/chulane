@@ -2,6 +2,20 @@
 .cu-message [data-slot="bubble-content"] {
   overflow-wrap: anywhere;
 }
+.cu-message [data-slot="bubble"][data-variant="secondary"] > [data-slot="bubble-content"] {
+  background: var(--ui-selection);
+  color: var(--ui-selected);
+  border-radius: var(--ui-panel-radius);
+  padding: var(--ui-sm) var(--ui-md);
+}
+.cu-message [data-slot="message-header"] > strong {
+  font-size: var(--ui-small);
+  font-weight: var(--ui-weight);
+  color: var(--ui-muted);
+}
+.cu-message .cu-toolbar {
+  color: var(--ui-muted);
+}
 .cu-message [data-slot="message-content"] {
   gap: var(--ui-xs);
 }

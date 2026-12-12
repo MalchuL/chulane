@@ -2,7 +2,7 @@
 .cu-tabs {
   display: flex;
   gap: var(--ui-xs);
-  padding: var(--ui-xs) var(--ui-xs) 0;
+  padding: var(--ui-sm) var(--ui-sm) 0;
   background: var(--ui-toolbar);
 }
 
@@ -24,6 +24,13 @@
 .cu-document-tab > .cu-button[aria-pressed] {
   padding-inline-end: var(--ui-xs);
   background-color: transparent;
+}
+.cu-document-tab > .cu-button[aria-pressed="false"] {
+  color: var(--ui-muted);
+  font-weight: 450;
+}
+.cu-document-tab > .cu-button[aria-pressed="true"] > svg {
+  color: var(--ui-accent);
 }
 
 @media (hover: hover) {

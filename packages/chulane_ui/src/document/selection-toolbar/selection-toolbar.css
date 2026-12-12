@@ -22,3 +22,12 @@
 .cu-selection-toolbar > .cu-toolbar {
   border-inline: var(--ui-line) solid var(--ui-border);
 }
+@container cu-document (max-width: 32rem) {
+  .cu-selection-toolbar {
+    padding-inline: calc(var(--ui-xs) / 2);
+  }
+  .cu-selection-toolbar .cu-button[data-size="icon"] {
+    inline-size: var(--ui-control-xs);
+    block-size: var(--ui-control-xs);
+  }
+}

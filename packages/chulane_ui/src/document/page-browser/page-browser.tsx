@@ -30,7 +30,7 @@ export function PageBrowser({
   className,
   ...rest
 }: PageBrowserProps) {
-  const panelStackClassName = "cu-panel cu-stack";
+  const panelStackClassName = "cu-panel cu-stack cu-page-browser";
   const browser = usePageBrowser(pages);
   return (
     <section {...rest} className={cn(panelStackClassName, className)}>

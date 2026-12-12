@@ -1,7 +1,6 @@
 /** The component family directory and workspace example entry point. */
 import {
   BookOpen,
-  Layers,
   MessagesSquare,
   ArrowUpRight,
   ChevronRight,
@@ -12,6 +11,7 @@ import {
   FileText,
   SquareTerminal,
 } from "lucide-react";
+import { Button } from "@chulane/ui";
 import { registry } from "./registry";
 const families = [
   "Foundation",
@@ -31,11 +31,14 @@ const glyphs = [
   SquareTerminal,
   MessagesSquare,
 ];
+/**
+ * Link to the composed workspace and group public components by their catalog family.
+ * @returns The catalog landing page.
+ */
 export function ComponentIndex() {
   const crumbClassName = "catalog-crumb";
   const leadClassName = "catalog-lead";
   const featureClassName = "catalog-feature";
-  const miniClassName = "catalog-mini";
   const cardsClassName = "catalog-cards";
   return (
     <>
@@ -44,37 +47,19 @@ export function ComponentIndex() {
       </div>
       <h1>Component library</h1>
       <p className={leadClassName}>
-        React components for Chulane’s knowledge workspace. Explore the building blocks, their
-        behaviors and the code behind each example.
+        Explore Chulane’s React components, try their keyboard controls and copy a working example.
       </p>
       <div className={featureClassName}>
         <div>
           <h2>Knowledge workspace</h2>
-          <p>Explore the adaptive sidebar, document browser and workspace agent together.</p>
-          <a href="/examples/knowledge-workspace">
-            Open interactive example <ArrowUpRight />
-          </a>
+          <p>Browse the field notebooks and review edits with the workspace agent.</p>
+          <Button asChild>
+            <a href="/examples/knowledge-workspace">
+              Open interactive example <ArrowUpRight aria-hidden />
+            </a>
+          </Button>
         </div>
-        <div className={miniClassName} aria-hidden>
-          <div>
-            <Layers />
-            <i />
-            <i />
-            <i />
-          </div>
-          <div>
-            <strong>Field notes</strong>
-            <i />
-            <i />
-            <i />
-            <i />
-          </div>
-          <div>
-            <MessagesSquare />
-            <i />
-            <i />
-          </div>
-        </div>
+        <img src="/north-ridge.webp" alt="" />
       </div>
       <h2>Browse by component family</h2>
       <div className={cardsClassName}>
@@ -83,8 +68,9 @@ export function ComponentIndex() {
           const items = registry.filter((x) => x.family === family);
           return (
             <div key={family}>
-              <Icon />
-              <h3>{family}</h3>
+              <h3>
+                <Icon aria-hidden /> {family}
+              </h3>
               {items.map((x) => (
                 <a href={"/components/" + x.slug} key={x.slug}>
                   {x.name}

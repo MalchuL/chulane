@@ -204,7 +204,7 @@ test("A locally themed portal retains the trigger's token scope", async ({ page 
   await scope.getByRole("button", { name: "Inspect appearance" }).click();
   const overlay = scope.getByRole("dialog", { name: "Scoped appearance" });
   await expect(overlay).toBeVisible();
-  await expect(overlay).toHaveCSS("background-color", "rgb(45, 42, 56)");
+  await expect(overlay).toHaveCSS("background-color", "rgb(40, 46, 43)");
   await page.keyboard.press("Escape");
   await expect(scope.getByRole("button", { name: "Inspect appearance" })).toBeFocused();
 });

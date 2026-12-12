@@ -1,22 +1,22 @@
 /** Component-specific theming and keyboard guidance for the reference pages. */
 export const notes: Record<string, [string, string]> = {
-  CalloutBlock: ["selection,selected", "A callout is read in document order."],
-  ColumnsBlock: ["selection,sm", "Read the columns in source order."],
-  DiagramBlock: ["raised,accent,border", "Assistive technology reads the steps as a list."],
-  DividerBlock: ["editor,border,accent", "A divider stays outside the tab order."],
-  GalleryBlock: ["raised,border,card-radius", "Follow image attribution links in reading order."],
+  CalloutBlock: ["note,warning,text", "A callout is read in document order."],
+  ColumnsBlock: ["sidebar,lg", "Read the columns in source order."],
+  DiagramBlock: ["sidebar,accent,border", "Assistive technology reads the steps as a list."],
+  DividerBlock: ["border,accent", "A divider stays outside the tab order."],
+  GalleryBlock: ["menu-width,lg", "Follow image attribution links in reading order."],
   PageCardBlock: ["raised,accent,border", "Focus the card and press Enter to follow its link."],
   QuoteBlock: ["accent,muted,lg", "The quotation and attribution are read in order."],
   SummaryBlock: ["accent,muted,raised", "Read the draft label before its content."],
   ToggleBlock: ["control,focus,xl", "Enter or Space toggles the section."],
-  DocumentOutline: ["selection,selected,raised", "Enter or Space jumps to the focused heading."],
+  DocumentOutline: ["selection,selected,muted", "Enter or Space jumps to the focused heading."],
   DocumentMinimap: [
-    "accent,border,raised",
+    "accent,border,sidebar",
     "Focus the minimap and press an arrow key, Home or End to move the viewport.",
   ],
   KnowledgeCanvas: ["editor,sm,control", "The writing surface stays mounted when settings change."],
-  LocalGraph: ["selection,selected,border", "Tab between page links and press Enter to open one."],
-  MarginNotes: ["raised,muted,border", "Use Tab to reach the jump and edit actions."],
+  LocalGraph: ["accent,hover,border", "Tab between page links and press Enter to open one."],
+  MarginNotes: ["sidebar,muted,border", "Use Tab to reach the jump and edit actions."],
   MarginNoteEditor: ["border,focus,sm", "Tab to the category, note field, and save control."],
   PageCardPicker: [
     "border,focus,sm",
@@ -77,7 +77,7 @@ export const notes: Record<string, [string, string]> = {
     "Use the native select with the arrow keys and typeahead.",
   ],
   SegmentedControl: [
-    "control,selection,selected",
+    "control-xs,toolbar,raised",
     "Tab to an option and activate with Space or Enter.",
   ],
   Badge: ["small,selection,selected,round", "A badge is static text and does not receive focus."],
@@ -131,8 +131,8 @@ export const notes: Record<string, [string, string]> = {
     "Tab to section headings to collapse them. The customization menu provides Move up and Move down actions.",
   ],
   WorkspaceShell: [
-    "window,nav,agent,grip,compact-breakpoint",
-    "Focus a resize separator and use Left or Right. The narrow agent dialog supports Escape.",
+    "window,nav,agent,grip,compact-breakpoint,pane-min",
+    "Focus a resize separator and use Left or Right. Split panes stack when space is limited. Escape closes the narrow agent dialog.",
   ],
   WorkspaceOverview: ["editor,raised,card-radius", "Follow a document link with Tab and Enter."],
   Breadcrumbs: ["accent,sm", "Tab through links. The final link identifies the current page."],
@@ -149,7 +149,7 @@ export const notes: Record<string, [string, string]> = {
     "The image exposes its alternative text. Tab reaches an attribution link when supplied.",
   ],
   DocumentSurface: [
-    "reading-width,reading,reading-leading,title",
+    "reading-width,reading,reading-leading,title,serif",
     "Tab reaches the interactive content supplied by the host in document order.",
   ],
   BlockControls: [
@@ -165,7 +165,7 @@ export const notes: Record<string, [string, string]> = {
     "Type a query, use arrows to navigate and Enter to insert. Escape returns to the host editor.",
   ],
   PageRow: [
-    "row,selection,muted,border",
+    "row,selection,muted,warning",
     "Activate the page title to open it or tab to its separate actions menu.",
   ],
   PageBrowser: [
@@ -185,7 +185,7 @@ export const notes: Record<string, [string, string]> = {
     "Enter or Space toggles the original and proposed passages.",
   ],
   AgentComposer: [
-    "raised,control,border,card-radius",
+    "raised,control,control-border,composer-radius",
     "Use the mode and model buttons to open their menus. Enter sends or queues a nonempty draft. Shift + Enter inserts a line. Stop is available while streaming.",
   ],
   MessageQueue: [

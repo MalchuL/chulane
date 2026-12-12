@@ -30,6 +30,8 @@
   position: relative;
 }
 .cu-block textarea[data-slot="textarea"] {
+  display: block;
+  min-block-size: 1lh;
   font: inherit;
   padding: 0;
   background: transparent;
@@ -37,4 +39,23 @@
   width: 100%;
   field-sizing: content;
   resize: none;
+}
+
+/* In a narrow editor the controls share a line above the text instead of two side gutters. */
+@container cu-document (max-width: 32rem) {
+  .cu-block {
+    padding-block-start: var(--ui-row);
+  }
+  .cu-block-controls,
+  .cu-block-more {
+    inset-block-start: 0;
+    opacity: 1;
+    color: var(--ui-muted);
+  }
+  .cu-block-controls {
+    inset-inline: 0 auto;
+  }
+  .cu-block-more {
+    inset-inline: auto 0;
+  }
 }
