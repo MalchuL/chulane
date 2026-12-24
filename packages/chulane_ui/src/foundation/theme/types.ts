@@ -1,7 +1,7 @@
 /** Defines the requested and effective color themes. */
 
 /** The concrete palette applied to a document or theme scope. */
-export type ResolvedTheme = "light" | "dark";
+export type ResolvedTheme = "light" | "dark" | "cosmos";
 
 /** The host's palette choice, which can follow the operating system. */
 export type ThemePreference = "system" | ResolvedTheme;

@@ -105,6 +105,7 @@ export function KnowledgeCanvasExample() {
         <div
           ref={viewport}
           className={viewportClassName}
+          data-cu-scroll
           role="region"
           aria-label="Writing document"
           tabIndex={0}

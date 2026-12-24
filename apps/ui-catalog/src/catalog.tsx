@@ -8,22 +8,14 @@ import {
   ChevronRight,
   BookOpenText,
   LayoutGrid,
-  Monitor,
-  Moon,
   PanelLeft,
-  Sun,
 } from "lucide-react";
 import { registry } from "./docs/registry";
 import { ComponentPage } from "./docs/component-page";
 import { examples } from "./examples/registry";
 import { Directory } from "./docs/directory";
 import { ComponentIndex } from "./docs/component-index";
-
-const themeOptions = [
-  { id: "system", label: "System", icon: Monitor },
-  { id: "light", label: "Light", icon: Sun },
-  { id: "dark", label: "Dark", icon: Moon },
-] as const;
+import { themeOptions } from "./theme-options";
 
 /**
  * Show the saved preference and let the catalog update it through the shared theme hook.

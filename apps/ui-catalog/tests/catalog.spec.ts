@@ -42,6 +42,37 @@ test("Theme persistence, OS changes and scoped overrides", async ({ page }) => {
     "rgb(24, 55, 66)",
   );
 });
+test("Cosmos persists across both menus and respects reduced motion", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "no-preference" });
+  await page.goto("/examples/knowledge-workspace");
+  const theme = page.getByRole("button", { name: "Color theme" });
+  const root = page.locator("html");
+  await theme.click();
+  await page.getByRole("menuitemcheckbox", { name: "Cosmos", exact: true }).click();
+  await page.reload();
+  await expect(theme).toHaveText("Cosmos");
+  await expect(root).toHaveAttribute("data-theme", "cosmos");
+  const backgrounds = await root.evaluate((el) =>
+    [null, "::before", "::after"].map((layer) => getComputedStyle(el, layer).backgroundImage),
+  );
+  expect(backgrounds).toEqual(["none", "none", "none"]);
+  await expect(page.locator(".cu-shell")).toHaveCSS("color-scheme", "dark");
+  const stars = () => root.evaluate((el) => getComputedStyle(el, "::before").animationName);
+  await expect.poll(stars).not.toBe("none");
+  const journal = page.getByRole("button", { name: "Journal", exact: true });
+  await journal.hover();
+  await expect(journal).toHaveCSS("animation-name", "cu-glass-shine");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect.poll(stars).toBe("none");
+  await expect(journal).toHaveCSS("animation-name", "none");
+  await page.getByRole("button", { name: "Workspace menus" }).click();
+  await page.getByRole("menuitem", { name: "Appearance", exact: true }).hover();
+  await expect(page.getByRole("menuitemcheckbox", { name: "Cosmos" })).toBeChecked();
+  await page.getByRole("menuitemcheckbox", { name: "Light", exact: true }).click();
+  await expect(theme).toHaveText("Light");
+  await expect(root).toHaveCSS("background-image", "none");
+});
+
 for (const width of [1024, 1280, 1440, 1920, 2560]) {
   test("Workspace at " + width, async ({ page }, info) => {
     await page.setViewportSize({ width, height: 900 });
@@ -157,7 +188,7 @@ test("Document selection and slash insertion", async ({ page }) => {
   await expect(body).toBeFocused();
   await expect(body).toHaveValue(/- \[ \]/);
 });
-for (const theme of ["Light", "Dark"]) {
+for (const theme of ["Light", "Dark", "Cosmos"]) {
   test("Accessibility in " + theme, async ({ page }, info) => {
     for (const path of [
       "/components",

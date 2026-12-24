@@ -31,9 +31,6 @@ import {
   PanelRight,
   Columns2,
   Maximize,
-  Sun,
-  Moon,
-  Monitor,
   Palette,
   Type,
   Scaling,
@@ -65,6 +62,7 @@ import {
   DocumentImage,
 } from "@chulane/ui";
 import type { Command, SidebarPreferences, PageSummary, MenuEntry } from "@chulane/ui";
+import { themeOptions } from "../../theme-options";
 import { useStoredPreference } from "./hooks";
 import { pages as initialPages, sections, reference, workspaceOptions } from "../fixtures";
 import { DocumentEditor } from "../document-editor/document-editor";
@@ -317,13 +315,6 @@ export function KnowledgeWorkspace({
       onSelect: () => saveLayout({ ...layout, [key]: !layout[key] }),
     }),
   );
-  const appearance: Command[] = (["light", "dark", "system"] as const).map((t) => ({
-    id: t,
-    label: t[0].toUpperCase() + t.slice(1),
-    group: "Appearance",
-    checked: theme.preference === t,
-    onSelect: () => theme.setPreference(t),
-  }));
   const navSections = sections.map((section) => {
     let items;
     if (section.id === "favorites") {
@@ -392,7 +383,11 @@ export function KnowledgeWorkspace({
     },
   ];
   const appearanceItems = [
-    ...appearance.map((c, i) => ({ ...c, icon: [Sun, Moon, Monitor][i] })),
+    ...themeOptions.map((option) => ({
+      ...option,
+      checked: theme.preference === option.id,
+      onSelect: () => theme.setPreference(option.id),
+    })),
     ...preferences.slice(0, 3).map(({ label, icon }) => ({
       id: label,
       label,

@@ -58,4 +58,8 @@
   .cu-block-more {
     inset-inline: auto 0;
   }
+  /* Formatting occupies this same row until the selection collapses. */
+  .cu-block:has(.cu-selection-toolbar) > :is(.cu-block-controls, .cu-block-more) {
+    visibility: hidden;
+  }
 }

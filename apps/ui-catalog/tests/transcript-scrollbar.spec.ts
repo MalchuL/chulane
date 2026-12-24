@@ -8,17 +8,24 @@ test("sending preserves the visible scrollbar while following the response", asy
   const input = page.getByRole("textbox", { name: "Message", exact: true });
   await input.fill("Review this page");
   await expect(viewport).not.toHaveAttribute("data-autoscrolling", "");
-  const idleColor = await viewport.evaluate((el) => getComputedStyle(el).scrollbarColor);
-
-  await viewport.evaluate((el) => {
+  const idleColor = await viewport.evaluate((el) => {
+    /** Read the painted thumb when the browser delegates its standard color to CSS. */
+    const thumbColor = () => {
+      const color = getComputedStyle(el).scrollbarColor;
+      return color === "auto"
+        ? getComputedStyle(el, "::-webkit-scrollbar-thumb").backgroundColor
+        : color;
+    };
     const observer = new MutationObserver(() => {
       if (el.hasAttribute("data-autoscrolling") && el.scrollHeight > el.clientHeight) {
         observer.disconnect();
-        el.setAttribute("data-observed-scrollbar", getComputedStyle(el).scrollbarColor);
+        el.setAttribute("data-observed-scrollbar", thumbColor());
       }
     });
     observer.observe(el, { attributes: true, attributeFilter: ["data-autoscrolling"] });
+    return thumbColor();
   });
+  expect(idleColor).not.toBe("rgba(0, 0, 0, 0)");
   await input.press("Enter");
   await expect(viewport).toHaveAttribute("data-observed-scrollbar", idleColor);
 });

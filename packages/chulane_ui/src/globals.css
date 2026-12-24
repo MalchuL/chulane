@@ -8,6 +8,7 @@
 @import "./foundation/tokens.css";
 @import "./foundation/base.css" layer(base);
 @import "./foundation/controls.css";
+@import "./foundation/scroll-area/scroll-area.css";
 @import "./workspace/shell/shell.css";
 @import "./navigation/sidebar/sidebar.css";
 @import "./navigation/workspace-switcher/workspace-switcher.css";
@@ -33,9 +34,10 @@
 @import "./agent/change-diff/change-diff.css";
 @import "./agent/activity-trace/activity-trace.css";
 @import "./agent/message-queue/message-queue.css";
+@import "./foundation/theme/cosmos.css";
 
 /* shadcn registry components resolve their Tailwind utilities through these tokens. */
-@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *, [data-theme="cosmos"], [data-theme="cosmos"] *));
 :root,
 .dark,
 [data-theme],

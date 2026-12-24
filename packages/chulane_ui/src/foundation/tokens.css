@@ -28,7 +28,8 @@
   --ui-delete: #fcecef;
 }
 .dark,
-[data-theme="dark"] {
+[data-theme="dark"],
+[data-theme="cosmos"] {
   --ui-color-scheme: dark;
   --ui-hover: color-mix(in oklab, var(--ui-text) 11%, transparent);
   --ui-pressed: color-mix(in oklab, var(--ui-text) 17%, transparent);
@@ -54,6 +55,41 @@
   --ui-warning: #eac47c;
   --ui-add: #233b30;
   --ui-delete: #432a34;
+}
+:root,
+.dark,
+[data-theme] {
+  --ui-shadow: 0 0.25rem 0.5rem #101c140a, 0 0.75rem 2rem #101c141c;
+  --ui-overlay: #0f191466;
+  --ui-scroll-thumb: color-mix(in srgb, var(--ui-muted) 50%, transparent);
+  --ui-scroll-hover: color-mix(in srgb, var(--ui-muted) 80%, transparent);
+}
+[data-theme="cosmos"] {
+  --ui-window: #0d091a;
+  --ui-editor: #171228;
+  --ui-sidebar: #211a37;
+  --ui-toolbar: #201931;
+  --ui-raised: #2b2243;
+  --ui-border: #b7a3ff33;
+  --ui-control-border: #9281b4;
+  --ui-text: #f5f2ff;
+  --ui-muted: #c0b7da;
+  --ui-accent: #c5a6ff;
+  --ui-accent-hover: #dbc5ff;
+  --ui-on-accent: #241041;
+  --ui-selection: #493375;
+  --ui-selection-hover: #59418b;
+  --ui-selected: #f0e5ff;
+  --ui-focus: #cfb7ff;
+  --ui-note: #2c2241;
+  --ui-warning: #ffda99;
+  --ui-shadow: 0 0.75rem 2rem #08031966, inset 0 1px #ffffff1a;
+  --ui-overlay: #09051b88;
+  --ui-glass: linear-gradient(125deg, #c8b3ff1c, #906aff08 45%, #e4d4ff0d), #150f2aa6;
+  --ui-glass-edge: inset 0 1px #f4edff40, inset 0 0 0 1px #cdb3ff24, inset 0 -1px #b596ff1a;
+  --ui-glass-glint: linear-gradient(115deg, #ffffff24, transparent 40%, #a784ff1f);
+  --ui-glass-shine: linear-gradient(110deg, transparent 25%, #f5eaff42, transparent 75%);
+  --ui-glass-blur: saturate(145%) blur(1rem);
 }
 :root {
   --ui-font: "Geist Variable", system-ui, sans-serif;
@@ -85,6 +121,8 @@
   --ui-stroke: 1.7;
   --ui-line: 1px;
   --ui-focus-line: 2px;
+  --ui-scroll-size: 12px;
+  --ui-scroll-inset: 4px;
   --ui-composer-focus-halo: 3px;
   --ui-radius: 0.375rem;
   --ui-card-radius: 0.5rem;
@@ -110,8 +148,6 @@
   --ui-dialog-width: 32rem;
   --ui-shell-height: 38rem;
   --ui-grip: 0.375rem;
-  --ui-shadow: 0 0.25rem 0.5rem #101c140a, 0 0.75rem 2rem #101c141c;
-  --ui-overlay: #0f191466;
   --ui-layer: 30;
   --ui-motion: 140ms;
   --ui-catalog-width: 86rem;

@@ -32,11 +32,18 @@
 
 .cu-knowledge-context,
 .cu-knowledge-navigation {
+  /* Give the side panels room before asking the user to scroll a second column. */
+  --cu-writing-inset: clamp(
+    var(--ui-sm),
+    (var(--cu-writing-height, 100dvh) - 75dvh) / 2,
+    var(--ui-xxl)
+  );
+
   position: sticky;
   top: calc(var(--ui-control) + 3 * var(--ui-sm));
   display: grid;
   gap: var(--ui-md);
-  margin-block: var(--ui-xxl);
+  margin-block: var(--cu-writing-inset);
 }
 
 .cu-knowledge-navigation {
@@ -51,7 +58,11 @@
 .cu-knowledge-context {
   grid-column: 3;
   width: clamp(calc(5 * var(--ui-xxl)), 23cqi, calc(10 * var(--ui-xl)));
-  max-height: min(75vh, calc(21 * var(--ui-xxl)));
+  max-height: min(
+    75vh,
+    calc(21 * var(--ui-xxl)),
+    calc(var(--cu-writing-height, 100dvh) - 2 * var(--cu-writing-inset))
+  );
   margin-inline-end: var(--ui-lg);
   overflow: auto;
 }

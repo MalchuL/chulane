@@ -11,7 +11,9 @@ import "@chulane/ui/styles.css"
 import { Button, DocumentSurface } from "@chulane/ui"
 ```
 
-Use `cu-surface` on a container to apply library typography. Override semantic `--ui-*` CSS properties on that container. Set `data-theme="light"` or `data-theme="dark"` on a theme root. The optional `useTheme` hook manages the document preference, persistence and OS changes. Wrap local overrides in `ThemeScope` to keep menu, dialog and tooltip portals inside the same theme.
+Use `cu-surface` on a container to apply library typography. Override semantic `--ui-*` CSS properties on that container. Set `data-theme="light"`, `data-theme="dark"` or `data-theme="cosmos"` on a theme root. The optional `useTheme` hook persists the choice. Only `system` follows the OS light or dark setting. Wrap local overrides in `ThemeScope` to keep menu, dialog and tooltip portals inside the same theme.
+
+Cosmos uses a solid dark violet background and translucent controls. On wide windows a few small CSS stars appear at the outer edges of the document root. They stay still when the system requests reduced motion.
 
 The host supplies command callbacks, editor content, messages and operation status. Apply and undo are requests to the host. Render their confirmed result by updating the controlled props.
 

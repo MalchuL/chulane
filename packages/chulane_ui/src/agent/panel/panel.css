@@ -16,14 +16,11 @@
   flex: 1;
   min-height: 0;
 }
-/* Keep the thumb visible while MessageScroller follows new content. */
 .cu-log > [data-slot="message-scroller-viewport"] {
   @apply scroll-fade-y;
   /* Override the bottom-only mask supplied by the viewport primitive. */
   --scroll-fade-mask: var(--scroll-fade-block);
   --scroll-fade-t-size: var(--ui-lg);
-
-  scrollbar-color: var(--ui-muted) transparent;
 }
 .cu-log [data-slot="message-scroller-content"] {
   justify-content: safe end;

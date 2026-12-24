@@ -5,6 +5,44 @@ body {
   color: var(--ui-text);
   font-family: var(--ui-font);
 }
+@scope (:root[data-theme="cosmos"]) to ([data-theme]) {
+  body,
+  .catalog-conversations .cu-tabs,
+  .catalog-conversations .cu-agent {
+    background: transparent;
+  }
+  /* The tab scroller ends before the window controls. Keep the glass continuous behind both. */
+  .catalog-conversations .cu-tabs {
+    backdrop-filter: none;
+  }
+  .catalog-composition > .cu-panel > .cu-toolbar {
+    margin-block-start: calc(-1 * var(--ui-sm));
+    padding-block-start: var(--ui-sm);
+  }
+  .catalog-conversations,
+  .catalog-composition > .cu-panel > .cu-toolbar {
+    background: var(--ui-glass);
+  }
+  .catalog-header,
+  .catalog-nav {
+    background: var(--ui-glass);
+    backdrop-filter: var(--ui-glass-blur);
+  }
+  .catalog-header-nav a[aria-current="page"],
+  .catalog-brand > svg,
+  .catalog-header > .cu-button {
+    background-image: var(--ui-glass-glint);
+    box-shadow: var(--ui-glass-edge);
+  }
+  .catalog-header > .cu-button,
+  .catalog-header-nav a {
+    border-radius: var(--ui-round);
+  }
+  .catalog[data-narrow="false"] .catalog-header > .cu-button {
+    padding-inline: var(--ui-md);
+    min-height: var(--ui-row);
+  }
+}
 .catalog {
   --catalog-header-height: calc(var(--ui-page-gap) + var(--ui-xs));
 
@@ -564,13 +602,15 @@ body {
 }
 
 .catalog-composition .cu-knowledge-layout {
+  --cu-writing-height: calc(
+    100dvh - var(--catalog-header-height) - var(--ui-page-gap) - var(--ui-xs) - var(--ui-line)
+  );
+
   max-inline-size: calc(var(--ui-reading-width) + 2 * var(--ui-nav));
   margin-inline: auto;
 }
 .catalog-writing-viewport {
-  max-height: calc(
-    100dvh - var(--catalog-header-height) - var(--ui-page-gap) - var(--ui-xs) - var(--ui-line)
-  );
+  max-height: var(--cu-writing-height);
   overflow: auto;
 }
 .catalog-fieldwork {

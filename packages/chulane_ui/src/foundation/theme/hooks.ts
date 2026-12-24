@@ -39,7 +39,7 @@ function subscribeSystemTheme(listener: () => void) {
 function readPreference(storageKey: string): ThemePreference {
   try {
     const saved = window.localStorage.getItem(storageKey);
-    return saved === "dark" || saved === "light" ? saved : "system";
+    return saved === "dark" || saved === "light" || saved === "cosmos" ? saved : "system";
   } catch {
     return preferences.get(storageKey) ?? "system";
   }
