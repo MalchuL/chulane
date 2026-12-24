@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-labelledby="title description">
+  <title id="title">North ridge elevation profile</title>
+  <desc id="description">The trail climbs from 800 metres to a high point of 1,480 metres near kilometre 4, then descends towards the valley.</desc>
+  <defs>
+    <pattern id="grid" width="64" height="48" patternUnits="userSpaceOnUse" x="64" y="64">
+      <path d="M64 0H0V48" fill="none" stroke="#799589" stroke-opacity=".35" stroke-width="2"/>
+    </pattern>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <rect width="8" height="8" fill="#c6dccb"/>
+      <path d="M0 0V8" stroke="#76a492" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <path fill="#f3f4eb" d="M0 0H640V320H0Z"/>
+  <path fill="url(#grid)" d="M0 0H640V320H0Z"/>
+  <path d="M0 256L38 239 64 218 79 221 95 207 128 211 137 207 147 212 184 177 196 179 231 130 249 140 272 161 288 151 296 157 320 116 331 112 350 83 359 93 367 89 390 120 416 132 430 149 456 116 468 122 475 119 480 125 502 156 514 163 527 185 544 199 550 193 565 196 580 184 591 187 613 165 640 155V320H0Z" fill="url(#hatch)" stroke="#17684f" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M350 85V320" fill="none" stroke="#27634e" stroke-width="2" stroke-dasharray="6 6"/>
+  <circle cx="350" cy="83" r="9" stroke="#fff" stroke-width="4" fill="#d77729"/>
+  <g fill="#234638" font-family="system-ui, sans-serif" font-size="21" font-weight="600">
+    <text x="24" y="42" letter-spacing="3">NORTH RIDGE</text>
+    <text x="350" y="57" text-anchor="middle">1,480 m</text>
+    <text x="24" y="297">0 km</text>
+    <text x="616" y="297" text-anchor="end">8 km</text>
+  </g>
+</svg>

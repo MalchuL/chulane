@@ -1,0 +1,636 @@
+/** Documentation layout, typography and live sample frames. */
+body {
+  margin: 0;
+  background: var(--ui-editor);
+  color: var(--ui-text);
+  font-family: var(--ui-font);
+}
+@scope (:root[data-theme="cosmos"]) to ([data-theme]) {
+  body,
+  .catalog-conversations .cu-tabs,
+  .catalog-conversations .cu-agent {
+    background: transparent;
+  }
+  /* The tab scroller ends before the window controls. Keep the glass continuous behind both. */
+  .catalog-conversations .cu-tabs {
+    backdrop-filter: none;
+  }
+  .catalog-composition > .cu-panel > .cu-toolbar {
+    margin-block-start: calc(-1 * var(--ui-sm));
+    padding-block-start: var(--ui-sm);
+  }
+  .catalog-conversations,
+  .catalog-composition > .cu-panel > .cu-toolbar {
+    background: var(--ui-glass);
+  }
+  .catalog-header,
+  .catalog-nav {
+    background: var(--ui-glass);
+    backdrop-filter: var(--ui-glass-blur);
+  }
+  .catalog-header-nav a[aria-current="page"],
+  .catalog-brand > svg,
+  .catalog-header > .cu-button {
+    background-image: var(--ui-glass-glint);
+    box-shadow: var(--ui-glass-edge);
+  }
+  .catalog-header > .cu-button,
+  .catalog-header-nav a {
+    border-radius: var(--ui-round);
+  }
+  .catalog[data-narrow="false"] .catalog-header > .cu-button {
+    padding-inline: var(--ui-md);
+    min-height: var(--ui-row);
+  }
+}
+.catalog {
+  --catalog-header-height: calc(var(--ui-page-gap) + var(--ui-xs));
+
+  min-height: 100dvh;
+}
+.catalog a {
+  text-decoration: none;
+}
+.catalog a:hover {
+  text-decoration: underline;
+}
+.catalog-header,
+.catalog-header-nav,
+.catalog-brand,
+.catalog-example-title,
+.catalog-header-nav a,
+.catalog-crumb,
+.catalog-search,
+.catalog-doc-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-sm);
+}
+.catalog-header {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  background: var(--ui-editor);
+  border-bottom: var(--ui-line) solid var(--ui-border);
+  min-height: var(--catalog-header-height);
+  padding: var(--ui-xs) var(--ui-xl);
+}
+.catalog-brand {
+  color: var(--ui-text) !important;
+  font-size: var(--ui-h3);
+  font-weight: var(--ui-bold);
+  letter-spacing: var(--ui-tracking-display);
+}
+.catalog-brand > svg {
+  box-sizing: content-box;
+  padding: calc(var(--ui-xs) + var(--ui-line));
+  background: var(--ui-accent);
+  color: var(--ui-on-accent);
+  border-radius: var(--ui-card-radius);
+}
+.catalog-brand span {
+  color: var(--ui-muted);
+  font-weight: 450;
+  letter-spacing: normal;
+  font-size: var(--ui-body);
+}
+.catalog-example-title {
+  margin: 0;
+  color: var(--ui-text);
+  font-weight: var(--ui-weight);
+}
+.catalog-example-title svg {
+  color: var(--ui-muted);
+  inline-size: var(--ui-icon-sm);
+}
+.catalog :is(.catalog-brand, .catalog-header-nav a, .cu-button, .catalog-cards a):hover {
+  text-decoration: none;
+}
+.catalog-header-nav {
+  margin-inline-start: var(--ui-xl);
+}
+.catalog-header-nav a {
+  min-block-size: var(--ui-row);
+  border-radius: var(--ui-radius);
+  padding: var(--ui-xs) var(--ui-md);
+  color: var(--ui-muted);
+}
+.catalog-header-nav a[aria-current="page"] {
+  color: var(--ui-selected);
+  background: var(--ui-selection);
+}
+.catalog-layout {
+  max-width: var(--ui-catalog-width);
+  margin: auto;
+  display: grid;
+  grid-template-columns: var(--ui-nav) minmax(0, 1fr);
+}
+.catalog-nav {
+  border-inline-end: var(--ui-line) solid var(--ui-border);
+  padding: var(--ui-xl) var(--ui-lg);
+  background-color: var(--ui-sidebar);
+  height: calc(100dvh - var(--catalog-header-height));
+  overflow: hidden;
+  /* Keep the directory below the header despite Radix's inline relative positioning. */
+  position: sticky !important;
+  top: var(--catalog-header-height);
+}
+.catalog-search {
+  padding: 0 var(--ui-sm);
+  border: var(--ui-line) solid var(--ui-border);
+  background: var(--ui-raised);
+  border-radius: var(--ui-radius);
+  margin-bottom: var(--ui-xl);
+}
+.catalog-search input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+}
+.catalog-search + nav h2 {
+  font-size: var(--ui-small);
+  color: var(--ui-muted);
+  margin: var(--ui-lg) 0 var(--ui-xs);
+  font-weight: var(--ui-bold);
+}
+.catalog-search + nav .cu-list-row {
+  color: var(--ui-text);
+  font-weight: 450;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.catalog-search + nav .cu-list-row[aria-current] {
+  color: var(--ui-selected);
+  font-weight: var(--ui-weight);
+}
+.catalog-header-nav a:hover {
+  background: var(--ui-hover);
+}
+.catalog-header-nav a[aria-current]:hover {
+  background: var(--ui-selection-hover);
+}
+.catalog-header-nav a:active {
+  background: var(--ui-pressed);
+}
+.catalog-main {
+  min-width: 0;
+  padding: var(--ui-page-gap)
+    clamp(var(--ui-lg), var(--ui-catalog-heading-space), var(--ui-page-gap));
+  overflow-wrap: anywhere;
+}
+.catalog-main > h1,
+.catalog-layout[data-example="false"] .catalog-main > article > h1 {
+  font-size: var(--ui-title);
+  letter-spacing: var(--ui-tracking-display);
+  font-weight: var(--ui-bold);
+  line-height: var(--ui-display-leading);
+}
+.catalog-main > h2,
+.catalog-layout[data-example="false"] .catalog-main > article > h2 {
+  font-size: var(--ui-heading);
+  font-weight: var(--ui-bold);
+  margin: var(--ui-xxl) 0 var(--ui-md);
+}
+.catalog-lead {
+  font-size: var(--ui-reading);
+  color: var(--ui-muted);
+  max-width: var(--ui-reading-width);
+  margin: var(--ui-md) 0 var(--ui-xl);
+}
+.catalog-crumb {
+  font-size: var(--ui-small);
+  color: var(--ui-muted);
+  margin-bottom: var(--ui-lg);
+}
+.catalog-feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  overflow: hidden;
+  border: var(--ui-line) solid var(--ui-border);
+  background: var(--ui-sidebar);
+  border-radius: var(--ui-panel-radius);
+}
+.catalog-feature > div {
+  padding: var(--ui-xl);
+}
+.catalog-feature h2 {
+  font: bold var(--ui-h1) / var(--ui-title-leading) var(--ui-serif);
+  letter-spacing: -0.025em;
+}
+.catalog-feature img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.catalog-cards :is(h2, h3) {
+  display: flex;
+  gap: var(--ui-sm);
+  align-items: center;
+  font-weight: var(--ui-bold);
+  font-size: var(--ui-reading);
+  color: var(--ui-text);
+}
+.catalog-feature p,
+.catalog-cards p {
+  color: var(--ui-muted);
+  margin: var(--ui-sm) 0;
+}
+.catalog-cards > div a {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-xs);
+  color: var(--ui-muted);
+  border-radius: var(--ui-radius);
+  justify-content: space-between;
+  padding: var(--ui-xs) var(--ui-sm);
+}
+.catalog-cards > div a:hover {
+  color: var(--ui-accent);
+  background-color: var(--ui-sidebar);
+}
+.catalog-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--ui-expanded)), 1fr));
+  gap: var(--ui-lg);
+}
+.catalog-cards:has(> div) {
+  display: block;
+  columns: var(--ui-nav);
+}
+.catalog-cards > div,
+.catalog-cards > a {
+  display: block;
+  padding-block: var(--ui-lg);
+  border-top: var(--ui-line) solid var(--ui-border);
+  break-inside: avoid;
+}
+.catalog-cards h3 {
+  margin: 0 var(--ui-sm) var(--ui-sm);
+}
+.catalog-cards > a {
+  padding: var(--ui-xl);
+  border: var(--ui-line) solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  transition:
+    background-color var(--ui-motion),
+    border-color var(--ui-motion);
+}
+.catalog-cards > a > svg {
+  float: inline-end;
+  color: var(--ui-muted);
+}
+.catalog-cards h2 svg,
+.catalog-cards h3 svg {
+  color: var(--ui-accent);
+}
+.catalog-cards > a:hover {
+  background-color: var(--ui-sidebar);
+  border-color: var(--ui-control-border);
+}
+.catalog-cards > a p {
+  margin-block-end: 0;
+}
+.catalog-doc-controls {
+  justify-content: space-between;
+  margin-bottom: var(--ui-sm);
+}
+.catalog-preview,
+.catalog-code,
+.catalog-table {
+  max-width: 100%;
+  overflow: hidden;
+}
+.catalog-preview,
+.catalog-code {
+  padding: var(--ui-xl);
+  border: var(--ui-line) solid var(--ui-border);
+  border-radius: var(--ui-card-radius);
+  background: var(--ui-sidebar);
+}
+.catalog-preview > [data-slot="scroll-area-viewport"] > div {
+  /* Override Radix's inline display: table so previews reflow at the available width. */
+  display: block !important;
+}
+.catalog-code,
+.catalog-token,
+.catalog-table code {
+  font-family: var(--ui-mono);
+  font-size: var(--ui-small);
+}
+.catalog-token {
+  display: inline-block;
+  padding: var(--ui-xs) var(--ui-sm);
+  margin: var(--ui-xs);
+  background: var(--ui-hover);
+  border-radius: var(--ui-radius);
+}
+.catalog-table {
+  background: var(--ui-raised);
+}
+.catalog-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.catalog-table td,
+.catalog-table th {
+  text-align: start;
+  vertical-align: top;
+  padding: var(--ui-sm);
+  border-bottom: var(--ui-line) solid var(--ui-border);
+}
+.catalog-sidebar-preview {
+  width: clamp(var(--ui-rail), 100%, var(--ui-expanded));
+  height: var(--ui-shell-height);
+}
+.catalog-agent-preview {
+  max-width: var(--ui-agent-max);
+  height: var(--ui-shell-height);
+}
+.catalog-main > .catalog-agent-preview {
+  max-width: var(--ui-reading-width);
+  margin-inline: auto;
+  height: 100%;
+  border-inline: var(--ui-line) solid var(--ui-border);
+}
+.catalog-thread {
+  height: 100%;
+  min-height: 0;
+}
+.catalog-composition textarea {
+  width: 100%;
+}
+.catalog-mobile {
+  display: none;
+}
+.skip-link {
+  position: absolute;
+  top: -100%;
+}
+.skip-link:focus {
+  top: 0;
+  z-index: var(--ui-layer);
+  background: var(--ui-raised);
+}
+.catalog[data-narrow="true"] :is(.catalog-nav, .catalog-header-nav) {
+  display: none;
+}
+.catalog[data-narrow="true"] :is(.catalog-layout, .catalog-feature) {
+  grid-template-columns: 1fr;
+}
+.catalog[data-narrow="true"] .catalog-mobile {
+  display: block;
+}
+.catalog[data-narrow="true"] .catalog-main {
+  padding: var(--ui-lg);
+}
+.catalog[data-narrow="true"] .catalog-header {
+  flex-wrap: wrap;
+  padding: var(--ui-sm);
+}
+.catalog[data-narrow="true"] .catalog-example-title {
+  font-size: var(--ui-body);
+}
+.catalog[data-narrow="true"] .catalog-example-title svg {
+  display: none;
+}
+.catalog[data-narrow="true"] .catalog-header > .cu-button :is(span, [data-icon="inline-end"]) {
+  display: none;
+}
+.catalog[data-narrow="true"] .catalog-header > .cu-button {
+  min-inline-size: var(--ui-row);
+  padding-inline: var(--ui-xs);
+}
+.catalog[data-narrow="true"] .catalog-preview {
+  padding: var(--ui-sm);
+}
+.catalog-width-probe {
+  position: fixed;
+  visibility: hidden;
+  pointer-events: none;
+  width: var(--ui-catalog-breakpoint);
+  height: 0;
+}
+
+.catalog-layout[data-example="true"] {
+  display: block;
+  max-width: none;
+}
+.catalog .catalog-layout[data-example="true"] .catalog-main {
+  padding: 0;
+}
+.catalog-composition > .cu-panel {
+  border: none;
+  padding: 0;
+}
+.catalog-composition > .cu-panel > .cu-toolbar {
+  padding: 0 var(--ui-lg) var(--ui-sm);
+  border-bottom: var(--ui-line) solid var(--ui-border);
+}
+.catalog-ridge::before {
+  content: "";
+  display: block;
+  aspect-ratio: 4 / 1;
+  inline-size: 100%;
+  max-block-size: 30dvh;
+  margin-block-end: var(--ui-xl);
+  background: url("/north-ridge.webp") center / cover;
+  border-radius: var(--ui-panel-radius);
+}
+
+.catalog-main p a,
+.catalog-main figcaption a {
+  text-decoration: underline;
+}
+.catalog-conversations {
+  --ui-tab-surface: var(--ui-sidebar);
+
+  background: var(--ui-toolbar);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.catalog-conversations > [data-slot="scroll-area"] {
+  margin-inline-end: calc(2 * var(--ui-row) + var(--ui-sm));
+}
+[data-workspace-agent-pane] {
+  display: contents;
+}
+[data-workspace-agent-pane] > .catalog-conversations > [data-slot="scroll-area"] {
+  margin-inline-end: calc(3 * var(--ui-row) + var(--ui-sm));
+}
+.catalog-conversations .catalog-thread {
+  min-height: 0;
+  flex: 1;
+}
+.catalog-conversations > .catalog-thread > .cu-agent > header {
+  position: absolute;
+  inset-block-start: var(--ui-sm);
+  inset-inline-end: var(--ui-xs);
+  border: 0;
+  padding: 0;
+}
+.catalog-conversations > .catalog-thread > .cu-agent > header > :not(.cu-group) {
+  display: none;
+}
+.catalog-menu-panels {
+  display: grid;
+  width: 100%;
+  max-width: calc(var(--ui-menu-width) * 2 + var(--ui-md));
+  margin: auto auto var(--ui-xl);
+  gap: var(--ui-md);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--ui-menu-width)), 1fr));
+}
+.catalog-selection-demo {
+  --catalog-block-start: calc(2 * var(--ui-row) + var(--ui-xs));
+  --catalog-block-end: calc(var(--ui-row) + var(--ui-xs));
+
+  position: relative;
+  margin-block-start: var(--ui-page-gap);
+  padding-inline: var(--catalog-block-start) var(--catalog-block-end);
+}
+.catalog[data-narrow="true"] .catalog-selection-demo .cu-selection-toolbar {
+  /* The floating tools can use both block-control gutters on narrow previews. */
+  max-inline-size: calc(100% + var(--catalog-block-start) + var(--catalog-block-end));
+  margin-inline-start: calc(-1 * var(--catalog-block-start));
+}
+.catalog-preview:has(.cu-composer) .cu-composer,
+.catalog-preview:has(.cu-review) .cu-review {
+  width: min(100%, var(--ui-agent-max));
+}
+.catalog-preview:has(.catalog-menu-panels) {
+  display: block;
+}
+.catalog-composer-example {
+  width: min(100%, var(--ui-agent-max));
+  background: var(--ui-editor);
+  border: var(--ui-line) solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  padding: var(--ui-md);
+}
+.catalog-composer-example header svg {
+  color: var(--ui-accent);
+}
+.catalog-selection-demo .cu-block textarea {
+  font-size: var(--ui-reading);
+  line-height: var(--ui-reading-leading);
+}
+.catalog-selection-demo h3 {
+  margin-block-end: var(--ui-md);
+  font-size: var(--ui-heading);
+}
+.catalog-pane-content {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+.catalog-pane-content > :is(.cu-shell-nav, .cu-shell-main, .cu-shell-agent) {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  max-width: none;
+}
+.catalog-resizable [data-slot="resizable-handle"] {
+  width: var(--ui-focus-line);
+  background: linear-gradient(var(--ui-border), var(--ui-border)) center / var(--ui-line) 100%
+    no-repeat;
+  cursor: col-resize;
+}
+.catalog-resizable [data-slot="resizable-handle"]:is(:hover, :active, [data-separator="active"]) {
+  background: var(--ui-accent);
+}
+.catalog-resizable [data-slot="resizable-handle"]:focus-visible {
+  outline-offset: calc(-1 * var(--ui-line));
+}
+.catalog-scroll-demo {
+  height: var(--ui-menu-width);
+}
+
+/* The composed workspace uses the space below the catalog header on every screen. */
+.catalog:has(.catalog-main > :is(.catalog-workspace-demo, .catalog-agent-preview)) {
+  display: grid;
+  height: 100dvh;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.catalog-layout:has(.catalog-main > :is(.catalog-workspace-demo, .catalog-agent-preview)),
+.catalog-layout[data-example="true"] .catalog-main {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.catalog-workspace-demo {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%;
+}
+.catalog-workspace-demo > .cu-surface {
+  min-height: 0;
+}
+.catalog-workspace-demo .cu-shell {
+  height: 100%;
+  border: none;
+  border-radius: 0;
+}
+
+.catalog-file-tree-preview {
+  width: var(--ui-nav);
+  max-width: 100%;
+}
+
+.catalog-command.cu-button {
+  margin-inline-start: var(--ui-sm);
+  color: var(--ui-muted);
+  background-color: var(--ui-raised);
+  border-color: var(--ui-border);
+  font-weight: normal;
+}
+.catalog-command kbd {
+  margin-inline-start: var(--ui-xl);
+  font: var(--ui-small) var(--ui-font);
+}
+.catalog[data-narrow="true"] .catalog-command {
+  margin-inline-start: 0;
+  padding: 0;
+  inline-size: var(--ui-row);
+  background-color: transparent;
+  border-color: transparent;
+}
+.catalog[data-narrow="true"] .catalog-command :is(span, kbd) {
+  display: none;
+}
+
+.catalog-composition .cu-knowledge-layout {
+  --cu-writing-height: calc(
+    100dvh - var(--catalog-header-height) - var(--ui-page-gap) - var(--ui-xs) - var(--ui-line)
+  );
+
+  max-inline-size: calc(var(--ui-reading-width) + 2 * var(--ui-nav));
+  margin-inline: auto;
+}
+.catalog-writing-viewport {
+  max-height: var(--cu-writing-height);
+  overflow: auto;
+}
+.catalog-fieldwork {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--ui-xl) var(--ui-sm);
+}
+.catalog-fieldwork > * {
+  grid-column: 1 / -1;
+}
+.catalog-fieldwork > h2:has(+ .cu-group) {
+  grid-column: 1;
+  align-self: center;
+}
+.catalog-fieldwork > .cu-group {
+  grid-column: 2;
+  color: var(--ui-muted);
+}
+.catalog-fieldwork .cu-figure img {
+  inline-size: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+}

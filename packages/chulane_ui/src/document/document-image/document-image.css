@@ -1,0 +1,13 @@
+/** Images scale to the available reading width. */
+.cu-figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--ui-card-radius);
+}
+.cu-figure figcaption {
+  margin-block-start: var(--ui-sm);
+  font-size: var(--ui-small);
+  color: var(--ui-muted);
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,57 @@
+/** Reading geometry for the document surface and its prose. */
+.cu-document {
+  width: 100%;
+  max-width: var(--ui-reading-width);
+  margin-inline: auto;
+  padding: clamp(var(--ui-lg), 4%, var(--ui-xxl)) var(--ui-lg);
+  font-size: var(--ui-reading);
+  line-height: var(--ui-reading-leading);
+  color: var(--ui-text);
+  background: var(--ui-editor);
+}
+.cu-document:has(.cu-block) {
+  container: cu-document / inline-size;
+}
+.cu-document:has(.cu-block) > * {
+  /* Match the title and metadata to the editable column, including its action gutters. */
+  margin-inline: calc(2 * var(--ui-row) + var(--ui-xs)) calc(var(--ui-row) + var(--ui-xs));
+}
+@container cu-document (max-width: 32rem) {
+  .cu-document:has(.cu-block) > * {
+    margin-inline: 0;
+  }
+}
+.cu-document[data-wide="true"] {
+  max-width: none;
+}
+.cu-document ::selection {
+  color: var(--ui-selected);
+  background-color: var(--ui-selection);
+}
+.cu-document > h1 {
+  font: bold clamp(var(--ui-title), 5vw, calc(var(--ui-title) + var(--ui-sm))) /
+    var(--ui-display-leading) var(--ui-serif);
+  letter-spacing: var(--ui-tracking-display);
+  margin-block-end: var(--ui-lg);
+  text-wrap: balance;
+}
+.cu-document h2 {
+  font-size: var(--ui-heading);
+  line-height: var(--ui-title-leading);
+  letter-spacing: -0.025em;
+}
+.cu-prose > * + * {
+  margin-top: var(--ui-lg);
+}
+.cu-prose h1 {
+  font-size: var(--ui-h1);
+}
+.cu-prose h2 {
+  font-size: var(--ui-h2);
+}
+.cu-prose h3 {
+  font-size: var(--ui-h3);
+}
+.cu-document textarea {
+  width: 100%;
+}

@@ -1,0 +1,145 @@
+/** Page browser toolbar and list or grid layout. */
+.cu-page-browser {
+  container: cu-browser / inline-size;
+  padding: clamp(var(--ui-md), 5%, var(--ui-page-gap));
+  gap: var(--ui-lg);
+}
+.cu-page-browser > * {
+  inline-size: min(100%, calc(var(--ui-reading-width) + var(--ui-menu-width)));
+  margin-inline: auto;
+}
+.cu-page-browser [data-slot="scroll-area-viewport"] > div {
+  /* Keep the browser's page rows within the viewport when titles are long. */
+  display: block !important;
+}
+.cu-page-list[data-grid="false"] {
+  display: grid;
+  gap: var(--ui-sm);
+  grid-template-columns: minmax(0, 1fr);
+}
+.cu-page-list[data-grid="true"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--ui-menu-width)), 1fr));
+  gap: var(--ui-md);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.cu-page-list[data-grid="true"] > .cu-page-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto var(--ui-row);
+  align-content: start;
+  box-shadow: inset 0 0 0 var(--ui-line) var(--ui-border);
+  border-radius: var(--ui-card-radius);
+}
+.cu-page-list[data-grid="true"] .cu-page-open {
+  flex-direction: column;
+  align-items: stretch;
+}
+.cu-page-list[data-grid="true"] .cu-page-row-metadata {
+  margin-inline-start: 0;
+}
+.cu-page-list[data-grid="true"] .cu-page-preview {
+  --ui-icon: var(--ui-control-xs);
+
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+}
+.cu-page-browser-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-xl) var(--ui-sm);
+  border-bottom: var(--ui-line) solid var(--ui-border);
+  padding-block-end: var(--ui-lg);
+}
+.cu-page-browser-toolbar :is(input, .cu-button) {
+  min-block-size: var(--ui-row);
+  block-size: var(--ui-row);
+}
+.cu-page-browser-toolbar .cu-button {
+  inline-size: var(--ui-row);
+}
+.cu-page-search {
+  --cu-search-min-width: calc(4.5 * var(--ui-row));
+
+  position: relative;
+  flex: 1 1 var(--cu-search-min-width);
+  min-width: min(100%, var(--cu-search-min-width));
+  max-width: var(--ui-nav-max);
+  color: var(--ui-muted);
+}
+.cu-page-search > svg {
+  position: absolute;
+  inset-inline-start: var(--ui-sm);
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+.cu-page-search > input {
+  padding-inline-start: calc(var(--ui-icon) + 2 * var(--ui-sm));
+  border-color: var(--ui-border);
+  background-color: var(--ui-sidebar);
+  color: var(--ui-text);
+}
+.cu-page-search > input:focus {
+  background-color: var(--ui-editor);
+  border-color: var(--ui-focus);
+}
+.cu-page-browser-toolbar > .cu-group {
+  margin-inline-start: auto;
+  color: var(--ui-muted);
+}
+.cu-page-browser-toolbar .cu-button[data-variant="default"] {
+  margin-inline-start: var(--ui-sm);
+}
+.cu-panel > header h2 {
+  font-size: var(--ui-heading);
+  font-weight: var(--ui-bold);
+  line-height: var(--ui-title-leading);
+}
+.cu-page-browser > .cu-page-browser-toolbar > h2 {
+  display: flex;
+  flex-basis: 100%;
+  align-items: center;
+  gap: var(--ui-md);
+  letter-spacing: var(--ui-tracking-display);
+  font-size: var(--ui-h1);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.cu-page-browser-toolbar h2 small {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: var(--ui-button-xs);
+  min-block-size: var(--ui-button-xs);
+  padding-inline: var(--ui-xs);
+  border-radius: var(--ui-radius);
+  background: var(--ui-toolbar);
+  letter-spacing: normal;
+  font-weight: var(--ui-weight);
+  font-size: var(--ui-small);
+  color: var(--ui-muted);
+}
+@container cu-browser (max-width: 24rem) {
+  .cu-page-browser-toolbar {
+    row-gap: var(--ui-sm);
+  }
+
+  /* Let the title use the space above the date, with actions in their own column. */
+  .cu-page-list[data-grid="false"] .cu-page-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-inline: 0;
+  }
+  .cu-page-list[data-grid="false"] .cu-page-row-metadata {
+    display: contents;
+  }
+  .cu-page-list[data-grid="false"] .cu-page-row-metadata time {
+    grid-column: 1;
+    padding-inline-start: calc(var(--ui-xxl) + var(--ui-sm) + var(--ui-md));
+  }
+  .cu-page-list[data-grid="false"] .cu-page-row-metadata > button {
+    grid-area: 1 / 2 / 3;
+  }
+}

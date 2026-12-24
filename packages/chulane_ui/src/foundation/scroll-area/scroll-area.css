@@ -1,0 +1,70 @@
+/** Native scrollports and Radix overlays share a narrow painted thumb and a wider drag target. */
+:where([data-cu-scroll], .cu-knowledge-context, .cu-surface textarea, .cu-dialog textarea),
+.cu-log > [data-slot="message-scroller-viewport"] {
+  /* Keep the native thumb visible while the transcript follows incoming messages. */
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-scroll-thumb) transparent;
+
+  @supports selector(::-webkit-scrollbar) {
+    /* Explicit standard colors or widths suppress the browser's scrollbar pseudo-elements. */
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+
+    @media (forced-colors: none) {
+      &::-webkit-scrollbar {
+        width: var(--ui-scroll-size);
+        height: var(--ui-scroll-size);
+      }
+      &::-webkit-scrollbar-track,
+      &::-webkit-scrollbar-corner {
+        background: transparent;
+      }
+      &::-webkit-scrollbar-thumb {
+        background: var(--ui-scroll-thumb) padding-box;
+        border: var(--ui-scroll-inset) solid transparent;
+        border-radius: var(--ui-round);
+      }
+      &::-webkit-scrollbar-thumb:hover {
+        border-width: calc(var(--ui-scroll-inset) - var(--ui-line));
+        background-color: var(--ui-scroll-hover);
+      }
+      &::-webkit-scrollbar-thumb:active {
+        background-color: var(--ui-accent);
+      }
+    }
+  }
+}
+
+/* Radix measures the track and thumb. Only the transparent inset changes on hover. */
+:where([class^="cu-"], [class*=" cu-"]) [data-slot="scroll-area-scrollbar"] {
+  padding: 0;
+  border: 0;
+  &[data-orientation="vertical"] {
+    width: var(--ui-scroll-size);
+  }
+  &[data-orientation="horizontal"] {
+    height: var(--ui-scroll-size);
+  }
+  & > [data-slot="scroll-area-thumb"] {
+    box-sizing: border-box;
+    background: var(--ui-scroll-thumb) padding-box;
+    border: var(--ui-scroll-inset) solid transparent;
+    border-radius: var(--ui-round);
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        background-color var(--ui-motion),
+        border-width var(--ui-motion);
+    }
+    &:hover {
+      border-width: calc(var(--ui-scroll-inset) - var(--ui-line));
+      background-color: var(--ui-scroll-hover);
+    }
+    &:active {
+      background-color: var(--ui-accent);
+    }
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+  }
+}
